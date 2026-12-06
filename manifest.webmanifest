@@ -1,0 +1,17 @@
+{
+  "name": "MY FOOD FILM STUDIO",
+  "short_name": "Food Film",
+  "description": "사진과 동영상으로 미식 숏폼 MP4를 만드는 개인 스튜디오",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#121010",
+  "theme_color": "#121010",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

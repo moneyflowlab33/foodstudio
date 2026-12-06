@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Food Film">
+<meta name="theme-color" content="#121010">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>MY FOOD FILM STUDIO</title>
+<style>
+:root{--bg:#121010;--card:#1d1a18;--card2:#262220;--line:#332e2a;--ink:#f5efe7;--dim:#a89f95;--gold:#d9a95b;--gold2:#f0c987;--bad:#e2725b;--ok:#93c47d;
+--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%}
+body{padding:calc(var(--st) + 8px) 16px calc(var(--sb) + 110px);max-width:640px;margin:0 auto;overscroll-behavior-y:none}
+h1{font-size:26px;line-height:1.1;margin:8px 0 4px;letter-spacing:.01em}h1 em{font-style:normal;color:var(--gold)}
+h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}h2 .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:12px;background:var(--gold);color:#1a1307;font-size:13px}
+.sub{color:var(--dim);font-size:14px;margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:0 0 14px}
+.top{display:flex;align-items:center;gap:10px;margin:0 0 14px;min-height:44px}
+.top input{flex:1;background:transparent;border:0;color:var(--ink);font:700 19px inherit;font-family:inherit;padding:6px 0}
+.icon{width:44px;height:44px;border-radius:22px;border:0;background:var(--card2);color:var(--ink);font-size:20px;display:grid;place-items:center;flex:none}
+button,.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--gold);color:#1a1307;font:700 17px/1.1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+button.sec,.btn.sec{background:var(--card2);color:var(--ink)}button.ghost{background:transparent;color:var(--dim);min-height:44px}
+button.danger{background:#3a1e19;color:#ffb4a5}
+button:disabled{opacity:.4}
+.hero{background:linear-gradient(150deg,#2b2017,#171312 60%);border:1px solid #3d3024;border-radius:24px;padding:22px 18px;margin:0 0 14px}
+.hero button{min-height:62px;font-size:19px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;min-height:84px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;color:var(--ink);font-weight:600;font-size:15px}
+.tile small{color:var(--dim);font-weight:400;font-size:12.5px}
+.proj{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.proj:first-of-type{border-top:0}
+.proj img,.proj .ph{width:54px;height:96px;border-radius:10px;object-fit:cover;background:var(--card2);flex:none}
+.proj .meta{flex:1}.proj b{display:block;font-size:15px}.proj small{color:var(--dim);font-size:12.5px}
+.proj .acts{display:flex;flex-direction:column;gap:6px}.proj .acts button{min-height:40px;width:72px;font-size:14px;border-radius:12px}
+.media{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mi{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--card2);border:2px solid transparent}
+.mi.sel{border-color:var(--gold)}.mi img{width:100%;height:100%;object-fit:cover;display:block}
+.mi .no{position:absolute;left:5px;top:5px;background:rgba(0,0,0,.6);border-radius:8px;font-size:11px;padding:1px 6px}
+.mi .vd{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.6);border-radius:8px;font-size:11px;padding:1px 6px}
+.mi .miss{position:absolute;inset:0;display:grid;place-items:center;background:rgba(40,10,10,.7);font-size:12px;text-align:center;padding:4px}
+.add{display:grid;place-items:center;aspect-ratio:9/16;border-radius:12px;border:1.5px dashed #554c44;color:var(--dim);font-size:28px}
+.add input{display:none}
+.mbar{display:flex;gap:8px;margin-top:10px}.mbar button{min-height:46px;font-size:15px;border-radius:12px}
+.tpls{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px;margin:0 -4px}
+.tp{flex:none;width:136px;scroll-snap-align:start;border-radius:16px;padding:12px;border:2px solid var(--line);min-height:150px;display:flex;flex-direction:column;justify-content:flex-end;text-align:left;color:#fff;font-weight:700;font-size:14px;letter-spacing:.03em}
+.tp small{font-weight:400;font-size:12px;opacity:.8;letter-spacing:0;margin-top:4px}
+.tp.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;width:auto;padding:0 16px;border-radius:21px;background:var(--card2);color:var(--ink);font-weight:500;font-size:15px;border:1.5px solid transparent}
+.chip.sel{border-color:var(--gold);background:#3a2e1f;color:var(--gold2)}
+.chip:disabled{opacity:.45}
+label.f{display:block;font-size:13px;color:var(--dim);margin:12px 0 6px}
+input[type=text],textarea,select{width:100%;background:#0f0d0c;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px;font:16px inherit;font-family:inherit}
+textarea{min-height:76px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--gold);height:32px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-top:1px solid var(--line)}.row:first-child{border-top:0}
+.sw{position:relative;width:54px;height:32px;flex:none}.sw input{opacity:0;position:absolute;inset:0;margin:0;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:16px;background:#3b3531;transition:.2s}.sw i:after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:13px;background:#fff;transition:.2s}
+.sw input:checked+i{background:var(--gold)}.sw input:checked+i:after{left:25px}
+.note{font-size:13px;color:var(--dim);margin:8px 0 0}
+.warn{background:#2a1f12;border:1px solid #5a4220;color:#f1d3a1;border-radius:14px;padding:10px 12px;font-size:14px}
+.sc{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.sc:first-child{border-top:0}
+.sc img{width:48px;height:85px;border-radius:8px;object-fit:cover;flex:none;background:var(--card2)}
+.sc .body{flex:1}.sc .hd{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);margin-bottom:4px}
+.sc textarea{min-height:44px;padding:8px 10px;font-size:15px}
+.sc .dur{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--dim)}
+.sc .dur button{width:36px;min-height:32px;border-radius:10px;font-size:16px;background:var(--card2);color:var(--ink)}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(var(--sb) + 12px);background:linear-gradient(transparent,rgba(18,16,16,.95) 30%);z-index:5}
+.cta>div{max-width:608px;margin:0 auto}.cta button{min-height:60px;font-size:19px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ov{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;justify-content:center;padding:calc(var(--st) + 20px) 24px calc(var(--sb) + 20px)}
+.ov .box{max-width:520px;margin:0 auto;width:100%}
+.bar{height:12px;background:#2b2826;border-radius:6px;overflow:hidden;margin:18px 0 10px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .25s}
+.big{font-size:44px;font-weight:800;font-variant-numeric:tabular-nums}
+video{width:100%;border-radius:16px;background:#000;max-height:62vh;display:block}
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 96px);transform:translateX(-50%);background:#f5efe7;color:#1a1614;padding:10px 16px;border-radius:14px;font-size:14px;z-index:40;max-width:88vw;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;display:flex;align-items:flex-end}
+.modal .sheet{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:22px 22px 0 0;padding:20px 16px calc(var(--sb) + 16px)}
+.modal .sheet p{margin:0 0 16px}.modal .sheet .grid2 button{min-height:50px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.dim{color:var(--dim)}
+.trk{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}.trk:first-child{border-top:0}
+.trk .meta{flex:1}.trk b{display:block;font-size:15px}.trk small{color:var(--dim);font-size:12.5px}
+.trk button{width:44px;min-height:44px;border-radius:22px;font-size:16px;flex:none;background:var(--card2);color:var(--ink)}
+.trk button.on{background:var(--gold);color:#1a1307}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="layer"></div>
+<script>
+// Minimal MP4 muxer: H.264 (avcC) + AAC (ASC). No dependencies.
+// Usage: const m = new Mp4Mux({width,height}, {sampleRate,channels}|null)
+//   m.setVideoConfig(avcC) ; m.addVideo(bytes, ptsUs, isKey)
+//   m.setAudioConfig(asc)  ; m.addAudio(bytes)
+//   const parts = m.finalize()  // array of Uint8Array -> new Blob(parts,{type:'video/mp4'})
+class Mp4Mux {
+  constructor(video, audio) {
+    this.v = { ...video, ts: 90000, samples: [], cfg: null, frameUs: video.frameUs || 33333 };
+    this.a = audio ? { ...audio, samples: [], cfg: null } : null;
+  }
+  setVideoConfig(d) { if (d && !this.v.cfg) this.v.cfg = new Uint8Array(d); }
+  setAudioConfig(d) { if (d && this.a && !this.a.cfg) this.a.cfg = new Uint8Array(d); }
+  addVideo(data, ptsUs, key) { this.v.samples.push({ data, pts: Math.round(ptsUs * 0.09), key }); }
+  addAudio(data) { this.a.samples.push({ data }); }
+
+  static u32(n) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n >>> 0); return b; }
+  static u16(n) { const b = new Uint8Array(2); new DataView(b.buffer).setUint16(0, n); return b; }
+  static i32(n) { const b = new Uint8Array(4); new DataView(b.buffer).setInt32(0, n); return b; }
+  static str(s) { return new Uint8Array([...s].map(c => c.charCodeAt(0))); }
+  static cat(arr) {
+    let n = 0; for (const a of arr) n += a.length;
+    const o = new Uint8Array(n); let p = 0; for (const a of arr) { o.set(a, p); p += a.length; } return o;
+  }
+  static box(type, ...parts) {
+    const body = Mp4Mux.cat(parts.flat());
+    return Mp4Mux.cat([Mp4Mux.u32(body.length + 8), Mp4Mux.str(type), body]);
+  }
+  static full(type, ver, flags, ...parts) {
+    return Mp4Mux.box(type, new Uint8Array([ver, (flags >> 16) & 255, (flags >> 8) & 255, flags & 255]), ...parts);
+  }
+  static zeros(n) { return new Uint8Array(n); }
+  static matrix() {
+    const M = Mp4Mux; return M.cat([M.u32(0x10000), M.u32(0), M.u32(0), M.u32(0), M.u32(0x10000), M.u32(0), M.u32(0), M.u32(0), M.u32(0x40000000)]);
+  }
+
+  finalize() {
+    const M = Mp4Mux;
+    const ftyp = M.box('ftyp', M.str('isom'), M.u32(512), M.str('isom'), M.str('iso2'), M.str('avc1'), M.str('mp41'));
+    const tracks = [];
+    // ---- video timing (handles B-frame reordering) ----
+    const vs = this.v.samples;
+    if (!vs.length || !this.v.cfg) throw new Error('video track empty or missing avcC');
+    const sorted = vs.map(s => s.pts).sort((a, b) => a - b);
+    let shift = 0; vs.forEach((s, i) => { shift = Math.max(shift, sorted[i] - s.pts); });
+    const fd = Math.round(this.v.frameUs * 0.09);
+    const vDur = [], vCts = [];
+    vs.forEach((s, i) => {
+      vDur.push(i + 1 < vs.length ? sorted[i + 1] - sorted[i] : fd);
+      vCts.push(s.pts - sorted[i] + shift);
+    });
+    tracks.push({ id: 1, kind: 'vide', ts: 90000, samples: vs, durs: vDur, cts: vCts.some(c => c) ? vCts : null, shift });
+    if (this.a && this.a.samples.length && this.a.cfg) {
+      const as = this.a.samples;
+      tracks.push({ id: 2, kind: 'soun', ts: this.a.sampleRate, samples: as, durs: as.map(() => 1024), cts: null, shift: 0 });
+    }
+    // ---- mdat layout ----
+    let off = ftyp.length + 8;
+    for (const t of tracks) { t.offs = t.samples.map(s => { const o = off; off += s.data.length; return o; }); }
+    const mdatSize = off - ftyp.length;
+    const big = off > 0xffffffff;
+    const mdatHdr = M.cat([M.u32(mdatSize), M.str('mdat')]);
+    // ---- moov ----
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    let movieMs = 0;
+    const traks = tracks.map(t => {
+      const mediaDur = sum(t.durs);
+      const presDur = mediaDur;
+      const ms = Math.round(presDur * 1000 / t.ts);
+      movieMs = Math.max(movieMs, ms);
+      const isV = t.kind === 'vide';
+      const tkhd = M.full('tkhd', 0, 3, M.u32(0), M.u32(0), M.u32(t.id), M.u32(0), M.u32(ms), M.zeros(8),
+        M.u16(0), M.u16(0), M.u16(isV ? 0 : 0x100), M.u16(0), M.matrix(),
+        M.u32(isV ? this.v.width << 16 : 0), M.u32(isV ? this.v.height << 16 : 0));
+      const edts = M.box('edts', M.full('elst', 0, 0, M.u32(1), M.u32(ms), M.u32(t.shift), M.u32(0x10000)));
+      const mdhd = M.full('mdhd', 0, 0, M.u32(0), M.u32(0), M.u32(t.ts), M.u32(mediaDur), M.u16(0x55c4), M.u16(0));
+      const hdlr = M.full('hdlr', 0, 0, M.u32(0), M.str(t.kind), M.zeros(12), M.str(isV ? 'VideoHandler\0' : 'SoundHandler\0'));
+      const xmhd = isV ? M.full('vmhd', 0, 1, M.zeros(8)) : M.full('smhd', 0, 0, M.zeros(4));
+      const dinf = M.box('dinf', M.full('dref', 0, 0, M.u32(1), M.full('url ', 0, 1)));
+      let entry;
+      if (isV) {
+        entry = M.box('avc1', M.zeros(6), M.u16(1), M.zeros(16), M.u16(this.v.width), M.u16(this.v.height),
+          M.u32(0x480000), M.u32(0x480000), M.u32(0), M.u16(1), M.zeros(32), M.u16(0x18), M.u16(0xffff),
+          M.box('avcC', this.v.cfg));
+      } else {
+        const asc = this.a.cfg;
+        const dsi = M.cat([new Uint8Array([5, asc.length]), asc]);
+        const dcd = M.cat([new Uint8Array([4, 13 + dsi.length, 0x40, 0x15, 0, 0, 0]), M.u32(192000), M.u32(128000), dsi]);
+        const esd = M.cat([new Uint8Array([3, 3 + dcd.length + 3, 0, 2, 0]), dcd, new Uint8Array([6, 1, 2])]);
+        entry = M.box('mp4a', M.zeros(6), M.u16(1), M.zeros(8), M.u16(this.a.channels), M.u16(16), M.u16(0), M.u16(0),
+          M.u32(this.a.sampleRate * 65536), M.full('esds', 0, 0, esd));
+      }
+      const stsd = M.full('stsd', 0, 0, M.u32(1), entry);
+      // stts run-length
+      const runs = []; for (const d of t.durs) { const r = runs[runs.length - 1]; if (r && r[1] === d) r[0]++; else runs.push([1, d]); }
+      const stts = M.full('stts', 0, 0, M.u32(runs.length), ...runs.map(r => M.cat([M.u32(r[0]), M.u32(r[1])])));
+      const parts = [stsd, stts];
+      if (t.cts) {
+        const cr = []; for (const c of t.cts) { const r = cr[cr.length - 1]; if (r && r[1] === c) r[0]++; else cr.push([1, c]); }
+        parts.push(M.full('ctts', 1, 0, M.u32(cr.length), ...cr.map(r => M.cat([M.u32(r[0]), M.i32(r[1])]))));
+      }
+      if (isV) {
+        const keys = []; t.samples.forEach((s, i) => { if (s.key) keys.push(i + 1); });
+        parts.push(M.full('stss', 0, 0, M.u32(keys.length), ...keys.map(k => M.u32(k))));
+      }
+      parts.push(M.full('stsc', 0, 0, M.u32(1), M.u32(1), M.u32(1), M.u32(1)));
+      parts.push(M.full('stsz', 0, 0, M.u32(0), M.u32(t.samples.length), ...t.samples.map(s => M.u32(s.data.length))));
+      if (big) {
+        parts.push(M.full('co64', 0, 0, M.u32(t.offs.length), ...t.offs.map(o => M.cat([M.u32(Math.floor(o / 2 ** 32)), M.u32(o % 2 ** 32)]))));
+      } else {
+        parts.push(M.full('stco', 0, 0, M.u32(t.offs.length), ...t.offs.map(o => M.u32(o))));
+      }
+      const stbl = M.box('stbl', ...parts);
+      return M.box('trak', tkhd, edts, M.box('mdia', mdhd, hdlr, M.box('minf', xmhd, dinf, stbl)));
+    });
+    const mvhd = M.full('mvhd', 0, 0, M.u32(0), M.u32(0), M.u32(1000), M.u32(movieMs), M.u32(0x10000), M.u16(0x100),
+      M.zeros(10), M.matrix(), M.zeros(24), M.u32(tracks.length + 1));
+    const moov = M.box('moov', mvhd, ...traks);
+    const out = [ftyp, mdatHdr];
+    for (const t of tracks) for (const s of t.samples) out.push(s.data);
+    out.push(moov);
+    return out;
+  }
+}
+
+
+// MusicGen: original procedurally generated background music (no third-party audio).
+const MusicGen = (() => {
+  const SR = 48000;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const STYLES = [
+    { id: 'emotional', name: '감성 잔잔', desc: '감성적이고 잔잔한 피아노와 패드', bpm: 66, key: 60, prog: 'pop' },
+    { id: 'luxury', name: '고급스러운', desc: '고급스럽고 세련된 일렉트릭 피아노', bpm: 76, key: 62, prog: 'lux' },
+    { id: 'bright', name: '밝고 경쾌한', desc: '밝고 경쾌한 플럭과 박수', bpm: 112, key: 65, prog: 'pop' },
+    { id: 'cinematic', name: '시네마틱', desc: '웅장한 패드와 저음', bpm: 64, key: 57, prog: 'cine' },
+    { id: 'trendy', name: '트렌디 숏폼', desc: '4비트 킥과 신스 스탭', bpm: 118, key: 57, prog: 'minor' },
+    { id: 'vlog', name: '여행 브이로그', desc: '가볍게 걷는 듯한 리듬', bpm: 104, key: 67, prog: 'pop' },
+    { id: 'lounge', name: '재즈·라운지', desc: '스윙 리듬의 라운지 재즈', bpm: 86, key: 62, prog: 'jazz' },
+    { id: 'piano', name: '미니멀 피아노', desc: '여백 있는 피아노 아르페지오', bpm: 72, key: 64, prog: 'pop', gain: 2.4 },
+    { id: 'acoustic', name: '어쿠스틱', desc: '기타 스트럼 느낌의 어쿠스틱', bpm: 96, key: 67, prog: 'pop' }
+  ];
+  // chord = [root offset from key, intervals]
+  const PROGS = {
+    pop: [[0, [0, 4, 7, 11]], [-3, [0, 3, 7, 10]], [5, [0, 4, 7, 11]], [7, [0, 4, 7, 10]]],
+    lux: [[0, [0, 4, 7, 11, 14]], [5, [0, 4, 7, 11]], [-3, [0, 3, 7, 10, 14]], [2, [0, 3, 7, 10]]],
+    cine: [[0, [0, 3, 7]], [-4, [0, 4, 7]], [-7, [0, 4, 7]], [-2, [0, 4, 7]]],
+    minor: [[0, [0, 3, 7, 10]], [-4, [0, 4, 7, 11]], [-9, [0, 4, 7]], [-2, [0, 4, 7]]],
+    jazz: [[2, [0, 3, 7, 10]], [7, [0, 4, 7, 10]], [0, [0, 4, 7, 11]], [-3, [0, 3, 7, 10]]]
+  };
+  function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+  function render(styleId, seconds, seed = 7) {
+    const st = STYLES.find(s => s.id === styleId) || STYLES[0];
+    const len = Math.max(1, Math.ceil(seconds * SR));
+    const ctx = new OfflineAudioContext(2, len, SR);
+    const R = rng(seed + st.bpm);
+    const master = ctx.createGain(); master.gain.value = 0.9 * (st.gain || 1);
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.ratio.value = 3; comp.attack.value = 0.01; comp.release.value = 0.25;
+    master.connect(comp); comp.connect(ctx.destination);
+    const fade = ctx.createGain();
+    fade.gain.setValueAtTime(0, 0); fade.gain.linearRampToValueAtTime(1, Math.min(0.6, seconds / 4));
+    fade.gain.setValueAtTime(1, Math.max(0.7, seconds - 2.2)); fade.gain.linearRampToValueAtTime(0, seconds);
+    fade.connect(master);
+    const out = fade;
+    const noise = ctx.createBuffer(1, SR, SR); { const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = R() * 2 - 1; }
+    const pan = v => { const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null; if (p) { p.pan.value = v; p.connect(out); return p; } return out; };
+    const busL = pan(-0.25), busR = pan(0.25), busC = out;
+
+    const env = (g, t, a, peak, d, end) => {
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); if (end) g.gain.setValueAtTime(0, t + a + d + 0.01);
+    };
+    function piano(t, m, dur, v, bus = busC) {
+      const g = ctx.createGain(); g.connect(bus);
+      [[1, 'sine', 1], [2, 'sine', 0.28], [3, 'triangle', 0.08]].forEach(([mul, type, amp]) => {
+        const o = ctx.createOscillator(); o.type = type; o.frequency.value = mtof(m) * mul;
+        const og = ctx.createGain(); og.gain.value = amp; o.connect(og); og.connect(g); o.start(t); o.stop(t + dur * 1.6 + 0.1);
+      });
+      env(g, t, 0.006, 0.16 * v, dur * 1.5);
+    }
+    function ep(t, m, dur, v, bus = busC) {
+      const g = ctx.createGain(); g.connect(bus);
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(m);
+      const o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = mtof(m) * 4.01;
+      const g2 = ctx.createGain(); g2.gain.value = 0.05; o2.connect(g2); g2.connect(g); o.connect(g);
+      const lfo = ctx.createOscillator(); lfo.frequency.value = 4.5; const lg = ctx.createGain(); lg.gain.value = 0.03 * v;
+      lfo.connect(lg); lg.connect(g.gain);
+      [o, o2, lfo].forEach(x => { x.start(t); x.stop(t + dur + 0.6); });
+      env(g, t, 0.01, 0.13 * v, dur + 0.4);
+    }
+    function pad(t, m, dur, v, bus = busC, cutoff = 1100) {
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = cutoff; f.Q.value = 0.5;
+      const g = ctx.createGain(); f.connect(g); g.connect(bus);
+      [-7, 7].forEach(c => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = c; o.connect(f); o.start(t); o.stop(t + dur + 1.6); });
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.035 * v, t + Math.min(1.2, dur / 2));
+      g.gain.setValueAtTime(0.035 * v, t + dur); g.gain.linearRampToValueAtTime(0.0001, t + dur + 1.5);
+    }
+    function pluck(t, m, v, bus = busC, dec = 0.35) {
+      const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(4200, t); f.frequency.exponentialRampToValueAtTime(700, t + dec);
+      const g = ctx.createGain(); f.connect(g); g.connect(bus);
+      const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.value = mtof(m);
+      const o2 = ctx.createOscillator(); o2.type = 'sawtooth'; o2.frequency.value = mtof(m); const g2 = ctx.createGain(); g2.gain.value = 0.25;
+      o.connect(f); o2.connect(g2); g2.connect(f);
+      [o, o2].forEach(x => { x.start(t); x.stop(t + dec + 0.2); });
+      env(g, t, 0.003, 0.16 * v, dec);
+    }
+    function bass(t, m, dur, v) {
+      const g = ctx.createGain(); g.connect(busC);
+      const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = mtof(m);
+      const o2 = ctx.createOscillator(); o2.type = 'triangle'; o2.frequency.value = mtof(m); const g2 = ctx.createGain(); g2.gain.value = 0.3;
+      o.connect(g); o2.connect(g2); g2.connect(g);
+      [o, o2].forEach(x => { x.start(t); x.stop(t + dur + 0.1); });
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.32 * v, t + 0.015);
+      g.gain.setValueAtTime(0.32 * v, t + dur * 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    }
+    function kick(t, v = 1) {
+      const o = ctx.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12);
+      const g = ctx.createGain(); o.connect(g); g.connect(busC);
+      env(g, t, 0.002, 0.7 * v, 0.32); o.start(t); o.stop(t + 0.4);
+    }
+    function noiseHit(t, type, freq, dec, amp, bus = busC) {
+      const s = ctx.createBufferSource(); s.buffer = noise; s.playbackRate.value = 0.8 + R() * 0.4;
+      const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = 0.8;
+      const g = ctx.createGain(); s.connect(f); f.connect(g); g.connect(bus);
+      env(g, t, 0.002, amp, dec); s.start(t, R() * 0.5); s.stop(t + dec + 0.05);
+    }
+    const hat = (t, a = 0.06) => noiseHit(t, 'highpass', 7500, 0.05, a, busR);
+    const clap = (t, a = 0.16) => noiseHit(t, 'bandpass', 1600, 0.16, a, busL);
+    const shaker = (t, a = 0.035) => noiseHit(t, 'bandpass', 5200, 0.07, a, busL);
+
+    const beat = 60 / st.bpm, bar = beat * 4;
+    const prog = PROGS[st.prog];
+    const bars = Math.ceil(seconds / bar) + 1;
+    for (let b = 0; b < bars; b++) {
+      const T = b * bar; if (T > seconds) break;
+      const [ro, iv] = prog[b % prog.length];
+      const root = st.key + ro;
+      const notes = iv.map(i => root + i);
+      const sec = Math.floor(b / 4) % 2; // variation every 4 bars
+      switch (st.id) {
+        case 'emotional':
+          pad(T, root - 12, bar, 0.9); notes.slice(0, 3).forEach(n => pad(T, n, bar, 0.5));
+          for (let i = 0; i < 8; i++) piano(T + i * beat / 2, notes[[0, 1, 2, 3, 2, 1, 2, 3][i] % notes.length] + 12, beat, i % 4 === 0 ? 1 : 0.6, i % 2 ? busR : busL);
+          bass(T, root - 24, bar * 0.95, 0.6);
+          break;
+        case 'piano':
+          piano(T, root - 12, bar, 0.9);
+          [0, 1, 2, 3, 4, 3, 2, 1].forEach((k, i) => { if (sec || i % 2 === 0) piano(T + i * beat / 2, notes[k % notes.length] + 12 + (k >= notes.length ? 12 : 0), beat * 1.5, 0.7, i % 2 ? busR : busL); });
+          break;
+        case 'luxury':
+          notes.forEach((n, i) => ep(T + i * 0.012, n, bar * 0.9, 0.75, i % 2 ? busR : busL));
+          bass(T, root - 24, beat * 1.9, 0.7); bass(T + beat * 2.5, root - 24 + 7, beat * 1.3, 0.55);
+          for (let i = 0; i < 8; i++) hat(T + i * beat / 2 + (i % 2 ? beat * 0.08 : 0), 0.025);
+          if (sec) piano(T + beat * 3, notes[notes.length - 1] + 12, beat, 0.5, busR);
+          break;
+        case 'lounge': {
+          const sw = beat * 0.66;
+          ep(T, notes[0], beat * 1.4, 0.7, busL); notes.slice(1).forEach(n => ep(T, n, beat * 1.4, 0.55, busR));
+          notes.slice(1).forEach(n => ep(T + beat + sw, n, beat * 0.8, 0.45, busR));
+          [0, 7, 12, 10].forEach((o, i) => bass(T + i * beat, root - 24 + o, beat * 0.9, 0.75));
+          for (let i = 0; i < 4; i++) { hat(T + i * beat, 0.03); hat(T + i * beat + sw, 0.02); }
+          clap(T + beat, 0.05); clap(T + beat * 3, 0.05);
+          break;
+        }
+        case 'bright':
+          for (let i = 0; i < 8; i++) pluck(T + i * beat / 2, notes[(i * 2) % notes.length] + 12, i % 2 ? 0.6 : 0.9, i % 2 ? busR : busL, 0.25);
+          kick(T); kick(T + beat * 2); if (sec) kick(T + beat * 2.5, 0.6);
+          clap(T + beat); clap(T + beat * 3);
+          for (let i = 0; i < 8; i++) hat(T + i * beat / 2, i % 2 ? 0.05 : 0.03);
+          [0, 0, 7, 0, 0, 0, 7, 12].forEach((o, i) => bass(T + i * beat / 2, root - 24 + o, beat * 0.4, 0.6));
+          break;
+        case 'cinematic':
+          notes.forEach(n => pad(T, n, bar, 0.9, busC, 800)); pad(T, root - 12, bar, 1, busC, 500);
+          bass(T, root - 24, bar, 0.8);
+          if (b % 2 === 0) kick(T, 0.8);
+          if (sec) piano(T + beat * 2, notes[2] + 24, beat * 2, 0.6, busR);
+          break;
+        case 'trendy':
+          for (let i = 0; i < 4; i++) kick(T + i * beat);
+          clap(T + beat, 0.14); clap(T + beat * 3, 0.14);
+          for (let i = 0; i < 4; i++) hat(T + i * beat + beat / 2, 0.06);
+          [0, 0, 12, 0, 0, 10, 0, 7].forEach((o, i) => bass(T + i * beat / 2, root - 24 + o, beat * 0.4, 0.75));
+          [1, 3, 5, 7].forEach(i => notes.slice(0, 3).forEach(n => pluck(T + i * beat / 2, n + 12, 0.45, busR, 0.12)));
+          if (sec) pad(T, notes[0], bar, 0.4);
+          break;
+        case 'vlog':
+          for (let i = 0; i < 8; i++) pluck(T + i * beat / 2, notes[[0, 2, 1, 2, 3, 2, 1, 2][i] % notes.length] + 12, 0.7, i % 2 ? busR : busL, 0.3);
+          kick(T, 0.8); kick(T + beat * 2.5, 0.6); clap(T + beat, 0.1); clap(T + beat * 3, 0.1);
+          for (let i = 0; i < 8; i++) shaker(T + i * beat / 2);
+          bass(T, root - 24, beat * 1.8, 0.6); bass(T + beat * 2, root - 24 + 7, beat * 1.8, 0.5);
+          break;
+        case 'acoustic': {
+          const strum = [0, 1, 1.5, 2.5, 3, 3.5], vel = [1, 0.5, 0.6, 0.5, 0.8, 0.5];
+          strum.forEach((s, i) => notes.slice(0, 4).forEach((n, k) => pluck(T + s * beat + (i % 2 ? (3 - k) : k) * 0.014, n, vel[i] * 0.55, k % 2 ? busR : busL, 0.5)));
+          bass(T, root - 24, beat * 1.8, 0.55); bass(T + beat * 2, root - 24 + 7, beat * 1.8, 0.45);
+          for (let i = 0; i < 8; i++) shaker(T + i * beat / 2, 0.025);
+          kick(T, 0.45); kick(T + beat * 2, 0.4);
+          break;
+        }
+      }
+    }
+    return ctx.startRendering();
+  }
+  // recommended style per template
+  const RECOMMEND = { cinematic: 'cinematic', wine: 'lounge', review: 'bright', travel: 'vlog', daily: 'piano' };
+  return { STYLES, render, RECOMMEND, SR };
+})();
+
+// Engine: templates, caption styles, storyboard, renderer (canvas -> WebCodecs -> MP4)
+const Engine = (() => {
+  const W = 1080, H = 1920, FPS = 30, FUS = 1e6 / FPS;
+  const SANS = '"Apple SD Gothic Neo", -apple-system, "Noto Sans KR", "Noto Sans CJK KR", sans-serif';
+  const SERIF = '"AppleMyungjo", "Nanum Myeongjo", "Noto Serif KR", "Noto Serif CJK KR", serif';
+
+  const TEMPLATES = [
+    { id: 'cinematic', name: 'CINEMATIC FOOD', desc: '고급스럽고 감각적인 음식 영상', tint: '#ffb36b', tintA: 0.16, vig: 0.5, trans: 'fade', xf: 0.6, cap: 'cinematic', letterbox: true, kb: 0.08, title: '오늘의 미식', neutral: ['한 접시의 온도', '디테일', '결', '여운'], ending: '여운이 남는 한 끼', sw: ['#1d1612', '#c9925a'] },
+    { id: 'wine', name: 'WINE JOURNAL', desc: '와인 테이스팅 및 페어링', tint: '#8a2f45', tintA: 0.14, vig: 0.55, trans: 'fade', xf: 0.7, cap: 'emotional', kb: 0.06, title: 'Wine Journal', neutral: ['빛깔', '향', '페어링', '한 모금'], ending: '오늘의 와인 기록', sw: ['#2a1016', '#b5475f'] },
+    { id: 'review', name: 'FOOD REVIEW', desc: '음식 및 식당 리뷰', tint: '#fff1c2', tintA: 0.08, vig: 0.15, trans: 'zoom', xf: 0.3, cap: 'emphasis', kb: 0.12, title: '솔직 리뷰', neutral: ['첫인상', '메인 메뉴', '디테일', '총평'], ending: '다시 방문할까?', sw: ['#1b1b1b', '#ffd84a'], sceneNo: true },
+    { id: 'travel', name: 'TRAVEL FOOD', desc: '여행지 미식 콘텐츠', tint: '#7fd1c7', tintA: 0.08, vig: 0.2, trans: 'slide', xf: 0.45, cap: 'basic', kb: 0.1, title: '여행의 맛', neutral: ['도착', '골목 산책', '현지의 맛', '다시 올 곳'], ending: '여행은 맛으로 기억된다', sw: ['#0f2a2c', '#5cc2b6'] },
+    { id: 'daily', name: 'DAILY GOURMET', desc: '일상 미식 기록', tint: '#ffe0c4', tintA: 0.08, vig: 0.2, trans: 'fade', xf: 0.4, cap: 'minimal', kb: 0.07, title: '오늘의 한 끼', neutral: ['오늘의 메뉴', '한 입', '소소한 행복', '기록'], ending: '오늘도 잘 먹었습니다', sw: ['#2a2420', '#f1c9a5'] }
+  ];
+  const CAP_STYLES = {
+    basic: { name: '기본', font: 'sans', weight: 700, size: 'M', color: '#ffffff', bg: 'box', pos: 'bottom' },
+    minimal: { name: '미니멀', font: 'sans', weight: 500, size: 'S', color: '#ffffff', bg: 'none', pos: 'bottom' },
+    cinematic: { name: '시네마틱', font: 'sans', weight: 500, size: 'M', color: '#f3e6d0', bg: 'none', pos: 'bottom', spacing: 4 },
+    emotional: { name: '감성', font: 'serif', weight: 400, size: 'M', color: '#fff7ea', bg: 'none', pos: 'middle' },
+    emphasis: { name: '강조', font: 'sans', weight: 800, size: 'L', color: '#151515', bg: 'highlight', pos: 'middle' }
+  };
+  const SIZE = { S: 52, M: 62, L: 76 };
+  const tpl = id => TEMPLATES.find(t => t.id === id) || TEMPLATES[0];
+
+  // ---------- storyboard ----------
+  function naturalDur(m) { return m.kind === 'video' ? Math.max(1, Math.min(4, (m.duration || 4) - 0.1)) : 2.5; }
+  function computeDurations(media, target) {
+    const nat = media.map(naturalDur);
+    const sum = nat.reduce((a, b) => a + b, 0) || 1;
+    if (!target) return nat;
+    const f = target / sum;
+    return media.map((m, i) => {
+      const d = nat[i] * f;
+      const max = m.kind === 'video' ? Math.max(1, Math.min(8, (m.duration || 4) - 0.1)) : 6;
+      return Math.round(Math.max(1, Math.min(max, d)) * 10) / 10;
+    });
+  }
+  function autoCaptions(n, info, t) {
+    info = info || {};
+    const clean = s => (s || '').trim();
+    const memo = clean(info.memo).split(/(?<=[.!?。])\s+|\n+/).map(clean).filter(Boolean);
+    const pool = [clean(info.food), clean(info.drink), ...memo].filter(Boolean);
+    const opening = clean(info.restaurant) || clean(info.place) || clean(info.food) || t.title;
+    const ending = clean(info.place) ? `${clean(info.place)}에서` : t.ending;
+    const caps = [];
+    for (let i = 0; i < n; i++) {
+      if (i === 0) caps.push(opening);
+      else if (i === n - 1 && n > 2) caps.push(ending);
+      else {
+        const k = i - 1;
+        caps.push(k < pool.length ? pool[k] : (pool.length ? '' : t.neutral[k % t.neutral.length]));
+      }
+    }
+    return caps;
+  }
+  function buildScenes(project) {
+    const media = project.media.filter(m => !m.error);
+    const old = new Map((project.scenes || []).map(s => [s.mediaId, s]));
+    const durs = computeDurations(media, project.length === 'auto' ? 0 : +project.length);
+    const caps = autoCaptions(media.length, project.info, tpl(project.template));
+    project.scenes = media.map((m, i) => {
+      const o = old.get(m.id);
+      return {
+        mediaId: m.id,
+        role: i === 0 ? 'opening' : (i === media.length - 1 && media.length > 2 ? 'ending' : 'scene'),
+        caption: o && o.captionEdited ? o.caption : caps[i],
+        captionEdited: !!(o && o.captionEdited),
+        dur: o && o.durEdited ? o.dur : durs[i],
+        durEdited: !!(o && o.durEdited)
+      };
+    });
+    return project.scenes;
+  }
+
+  // ---------- drawing ----------
+  function fontStr(cs, px, weight) { return `${weight || cs.weight} ${Math.round(px)}px ${cs.font === 'serif' ? SERIF : SANS}`; }
+  function wrap(ctx, text, maxW) {
+    const lines = [];
+    for (const para of String(text).split('\n')) {
+      let line = '';
+      for (const ch of para) {
+        const t = line + ch;
+        if (ctx.measureText(t).width > maxW && line) {
+          const sp = line.lastIndexOf(' ');
+          if (sp > 0 && line.length - sp < 12) { lines.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; }
+          else { lines.push(line); line = ch.trim() ? ch : ''; }
+        } else line = t;
+      }
+      lines.push(line);
+    }
+    return lines.filter((l, i) => l || i === 0).slice(0, 5);
+  }
+  function rrect(ctx, x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function drawCaption(ctx, text, cs, alpha, t) {
+    if (!text || alpha <= 0) return;
+    ctx.save(); ctx.globalAlpha = alpha;
+    let px = SIZE[cs.size] || 58;
+    ctx.font = fontStr(cs, px);
+    const maxW = W - 180;
+    let lines = wrap(ctx, text, maxW);
+    if (lines.length > 3) { px *= 0.82; ctx.font = fontStr(cs, px); lines = wrap(ctx, text, maxW); }
+    const lh = px * 1.32, bh = lines.length * lh;
+    const lb = t.letterbox ? 140 : 0;
+    let y0 = cs.pos === 'top' ? 230 + lb : cs.pos === 'middle' ? H * 0.56 - bh / 2 : H - 330 - lb - bh;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = (cs.spacing || 0) + 'px';
+    const widths = lines.map(l => ctx.measureText(l).width);
+    const padX = px * 0.55, padY = px * 0.35;
+    if (cs.bg === 'box') {
+      const bw = Math.min(W - 80, Math.max(...widths) + padX * 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.5)'; rrect(ctx, (W - bw) / 2, y0 - padY, bw, bh + padY * 2, 22); ctx.fill();
+    } else if (cs.bg === 'bar') {
+      ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(0, y0 - padY, W, bh + padY * 2);
+    }
+    lines.forEach((l, i) => {
+      const y = y0 + lh * i + lh / 2;
+      if (cs.bg === 'highlight') {
+        const w = widths[i] + padX * 1.2;
+        ctx.fillStyle = '#ffd84a'; rrect(ctx, (W - w) / 2, y - lh / 2 + 4, w, lh - 8, 10); ctx.fill();
+      }
+      if (cs.bg === 'none') { ctx.shadowColor = 'rgba(0,0,0,0.65)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 2; }
+      ctx.fillStyle = cs.color; ctx.fillText(l, W / 2, y);
+      ctx.shadowColor = 'transparent';
+    });
+    ctx.restore();
+  }
+  function drawTitle(ctx, text, label, cs, alpha, t, ending) {
+    if (alpha <= 0) return;
+    ctx.save(); ctx.globalAlpha = alpha;
+    const g = ctx.createLinearGradient(0, H * 0.3, 0, H * 0.75);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.5, `rgba(0,0,0,${ending ? 0.5 : 0.38})`); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 20;
+    const titleCs = { ...cs, weight: cs.font === 'serif' ? 400 : 700 };
+    let px = 92; ctx.font = fontStr(titleCs, px);
+    let lines = wrap(ctx, text || '', W - 160);
+    if (lines.length > 2) { px = 70; ctx.font = fontStr(titleCs, px); lines = wrap(ctx, text, W - 160); }
+    const lh = px * 1.2, y0 = H * 0.5 - (lines.length * lh) / 2;
+    ctx.fillStyle = '#ffffff';
+    lines.forEach((l, i) => ctx.fillText(l, W / 2, y0 + lh * i + lh / 2));
+    if (label) {
+      ctx.font = `700 38px ${SANS}`; if ("letterSpacing" in ctx) ctx.letterSpacing = "8px";
+      ctx.fillStyle = t.sw[1]; ctx.fillText(label, W / 2, y0 - 60);
+      ctx.fillRect(W / 2 - 40, y0 + lines.length * lh + 40, 80, 3);
+    }
+    ctx.restore();
+  }
+  function drawChip(ctx, text, alpha) {
+    if (!text || alpha <= 0) return;
+    ctx.save(); ctx.globalAlpha = alpha; ctx.font = `600 34px ${SANS}`;
+    const w = ctx.measureText(text).width + 56;
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; rrect(ctx, 60, 200, w, 72, 36); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(text, 88, 237); ctx.restore();
+  }
+  function drawSceneNo(ctx, n, total, alpha) {
+    ctx.save(); ctx.globalAlpha = alpha * 0.9; ctx.font = `800 40px ${SANS}`; ctx.fillStyle = '#ffd84a';
+    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 10;
+    ctx.textAlign = 'right'; ctx.fillText(`${String(n).padStart(2, '0')}/${String(total).padStart(2, '0')}`, W - 60, 230); ctx.restore();
+  }
+  function drawCover(ctx, el, ew, eh, zoom, fx, fy) {
+    const s = Math.max(W / ew, H / eh) * zoom, dw = ew * s, dh = eh * s;
+    const ox = (dw - W) / 2, oy = (dh - H) / 2;
+    ctx.drawImage(el, -ox + fx * ox, -oy + fy * oy, dw, dh);
+  }
+  let vigCache = null;
+  function grade(ctx, t) {
+    if (t.tintA) {
+      ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = Math.min(1, t.tintA * 2.2);
+      ctx.fillStyle = t.tint; ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    }
+    if (t.vig) {
+      if (!vigCache || vigCache.v !== t.vig) {
+        const g = ctx.createRadialGradient(W / 2, H / 2, H * 0.28, W / 2, H / 2, H * 0.72);
+        g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, `rgba(0,0,0,${t.vig})`); vigCache = { v: t.vig, g };
+      }
+      ctx.fillStyle = vigCache.g; ctx.fillRect(0, 0, W, H);
+    }
+    if (t.letterbox) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 140); ctx.fillRect(0, H - 140, W, 140); }
+  }
+  const ease = p => p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+
+  // ---------- sources ----------
+  function waitEvent(el, ev, ms) {
+    return new Promise((res, rej) => {
+      const h = () => { clearTimeout(to); res(); };
+      const to = setTimeout(() => { el.removeEventListener(ev, h); rej(new Error(ev + ' timeout')); }, ms);
+      el.addEventListener(ev, h, { once: true });
+    });
+  }
+  function loadImg(blob) {
+    return new Promise((res, rej) => {
+      const url = URL.createObjectURL(blob), img = new Image();
+      img.onload = () => res({ img, url });
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('이미지를 열 수 없습니다')); };
+      img.src = url;
+    });
+  }
+  async function prepImage(blob) {
+    const { img, url } = await loadImg(blob);
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    const s = Math.min(1, Math.max(W / iw, H / ih) * 1.18);
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(iw * s)); c.height = Math.max(1, Math.round(ih * s));
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, c.width, c.height);
+    img.src = ''; URL.revokeObjectURL(url);
+    return { kind: 'image', c };
+  }
+  async function openVideo(blob) {
+    const v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+    v.src = URL.createObjectURL(blob);
+    await waitEvent(v, 'loadeddata', 20000);
+    try { await v.play(); v.pause(); } catch (e) {}
+    return v;
+  }
+  function closeVideo(v) { try { URL.revokeObjectURL(v.src); v.removeAttribute('src'); v.load(); } catch (e) {} }
+  async function seek(v, t) {
+    if (Math.abs(v.currentTime - t) < 0.002) return;
+    const p = waitEvent(v, 'seeked', 4000);
+    v.currentTime = t;
+    try { await p; } catch (e) {}
+  }
+  // media probe: duration + thumbnail
+  async function probe(file, kind) {
+    const tc = document.createElement('canvas'); tc.width = 180; tc.height = 320;
+    const tx = tc.getContext('2d');
+    const cover = (el, ew, eh) => { const s = Math.max(180 / ew, 320 / eh); tx.drawImage(el, (180 - ew * s) / 2, (320 - eh * s) / 2, ew * s, eh * s); };
+    if (kind === 'video') {
+      const v = await openVideo(file);
+      const duration = v.duration || 0;
+      await seek(v, Math.min(0.5, duration / 2));
+      cover(v, v.videoWidth, v.videoHeight);
+      const r = { duration, width: v.videoWidth, height: v.videoHeight, thumb: tc.toDataURL('image/jpeg', 0.7) };
+      closeVideo(v); return r;
+    }
+    const { img, url } = await loadImg(file);
+    cover(img, img.naturalWidth, img.naturalHeight);
+    const r = { width: img.naturalWidth, height: img.naturalHeight, thumb: tc.toDataURL('image/jpeg', 0.7) };
+    URL.revokeObjectURL(url); return r;
+  }
+
+  // ---------- capabilities ----------
+  const CODECS = ['avc1.640028', 'avc1.4d0028', 'avc1.42e028', 'avc1.640033'];
+  let capsP = null;
+  function caps() {
+    return capsP || (capsP = (async () => {
+      const c = { ve: 'VideoEncoder' in window, ae: 'AudioEncoder' in window, vcodec: null, aac: false };
+      if (c.ve) for (const codec of CODECS) {
+        try { if ((await VideoEncoder.isConfigSupported({ codec, width: W, height: H, bitrate: 8e6, framerate: FPS, avc: { format: 'avc' } })).supported) { c.vcodec = codec; break; } } catch (e) {}
+      }
+      if (c.ae) try { c.aac = (await AudioEncoder.isConfigSupported({ codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 128000 })).supported; } catch (e) {}
+      try { c.share = !!navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array(8)], 't.mp4', { type: 'video/mp4' })] }); } catch (e) { c.share = false; }
+      c.wake = 'wakeLock' in navigator;
+      return c;
+    })());
+  }
+
+  // ---------- audio ----------
+  async function decodeAudio(blob) {
+    const buf = await blob.arrayBuffer();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ac = new AC();
+    try { return await new Promise((res, rej) => ac.decodeAudioData(buf, res, rej)); }
+    finally { try { ac.close(); } catch (e) {} }
+  }
+  async function fitMusic(decoded, sec, vol) {
+    const off = new OfflineAudioContext(2, Math.ceil(sec * 48000), 48000);
+    const src = off.createBufferSource(); src.buffer = decoded; src.loop = decoded.duration < sec;
+    const g = off.createGain();
+    g.gain.setValueAtTime(0, 0); g.gain.linearRampToValueAtTime(vol, Math.min(1.2, sec / 4));
+    g.gain.setValueAtTime(vol, Math.max(1.3, sec - 2)); g.gain.linearRampToValueAtTime(0, sec);
+    src.connect(g); g.connect(off.destination); src.start(0);
+    return off.startRendering();
+  }
+  function scaleBuf(ab, vol) {
+    for (let c = 0; c < ab.numberOfChannels; c++) { const d = ab.getChannelData(c); for (let i = 0; i < d.length; i++) d[i] *= vol; }
+    return ab;
+  }
+  const toU8 = d => d instanceof ArrayBuffer ? new Uint8Array(d.slice(0)) : new Uint8Array(d.buffer.slice(d.byteOffset, d.byteOffset + d.byteLength));
+  async function encodeAudio(mux, ab, cancelled) {
+    let err = null;
+    const enc = new AudioEncoder({
+      output: (chunk, meta) => {
+        if (meta && meta.decoderConfig && meta.decoderConfig.description) mux.setAudioConfig(toU8(meta.decoderConfig.description));
+        const d = new Uint8Array(chunk.byteLength); chunk.copyTo(d); mux.addAudio(d);
+      },
+      error: e => { err = e; }
+    });
+    enc.configure({ codec: 'mp4a.40.2', sampleRate: 48000, numberOfChannels: 2, bitrate: 160000 });
+    const L = ab.getChannelData(0), R = ab.numberOfChannels > 1 ? ab.getChannelData(1) : L;
+    for (let i = 0; i < ab.length; i += 1024) {
+      if (err) break; if (cancelled()) throw new Error('취소됨');
+      const n = Math.min(1024, ab.length - i), data = new Float32Array(n * 2);
+      data.set(L.subarray(i, i + n), 0); data.set(R.subarray(i, i + n), n);
+      const ad = new AudioData({ format: 'f32-planar', sampleRate: 48000, numberOfFrames: n, numberOfChannels: 2, timestamp: Math.round(i / 48000 * 1e6), data });
+      enc.encode(ad); ad.close();
+      if (enc.encodeQueueSize > 32) await new Promise(r => setTimeout(r, 0));
+    }
+    await enc.flush(); enc.close();
+    if (err) throw err;
+    mux.setAudioConfig(new Uint8Array([0x11, 0x90]));
+  }
+
+  // Annex B fallback
+  const isAnnexB = d => d.length > 4 && d[0] === 0 && d[1] === 0 && (d[2] === 1 || (d[2] === 0 && d[3] === 1));
+  function splitNals(d) {
+    const out = []; let i = 0, s = -1;
+    while (i + 3 <= d.length) {
+      if (d[i] === 0 && d[i + 1] === 0 && (d[i + 2] === 1 || (d[i + 2] === 0 && d[i + 3] === 1))) {
+        if (s >= 0) out.push(d.subarray(s, i)); i += d[i + 2] === 1 ? 3 : 4; s = i;
+      } else i++;
+    }
+    if (s >= 0) out.push(d.subarray(s));
+    return out.map(n => { let e = n.length; while (e > 0 && n[e - 1] === 0) e--; return n.subarray(0, e); });
+  }
+  const nalsToAvcc = nals => Mp4Mux.cat(nals.filter(n => { const t = n[0] & 31; return t !== 7 && t !== 8 && t !== 9; }).flatMap(n => [Mp4Mux.u32(n.length), n]));
+  const buildAvcC = (sps, pps) => Mp4Mux.cat([new Uint8Array([1, sps[1], sps[2], sps[3], 0xff, 0xe1]), Mp4Mux.u16(sps.length), sps, new Uint8Array([1]), Mp4Mux.u16(pps.length), pps]);
+
+  // ---------- render ----------
+  // opts: { getBlob(id), getMusicBlob(id), bitrate, onProgress(p,msg), cancelled() }
+  async function render(project, opts) {
+    const c = await caps();
+    if (!c.vcodec) throw new Error('이 기기의 브라우저는 MP4 영상 인코딩을 지원하지 않습니다 (iOS 16.4 이상 Safari 필요).');
+    const notes = [];
+    const t = tpl(project.template);
+    const cs = { ...CAP_STYLES[project.caption.style], ...project.caption.custom };
+    const t0 = performance.now();
+    const prog = opts.onProgress || (() => {});
+    const cancelled = opts.cancelled || (() => false);
+    const mediaById = new Map(project.media.map(m => [m.id, m]));
+    // scenes with available media
+    const scenes = [];
+    for (const s of project.scenes) {
+      const m = mediaById.get(s.mediaId);
+      const blob = m && await opts.getBlob(m.id);
+      if (!m || !blob) { notes.push(`장면 제외: ${m ? m.name : '알 수 없는 파일'} (원본 없음 — 다시 선택 필요)`); continue; }
+      scenes.push({ ...s, m, blob });
+    }
+    if (!scenes.length) throw new Error('영상에 넣을 사진·동영상이 없습니다.');
+    const total = scenes.reduce((a, s) => a + s.dur, 0);
+    const totalFrames = scenes.reduce((a, s) => a + Math.round(s.dur * FPS), 0);
+
+    // ---- music (failure -> silent) ----
+    let audioBuf = null, musicOk = false;
+    const mu = project.music;
+    if (mu.mode !== 'none') {
+      if (!c.aac) notes.push('이 기기는 AAC 오디오 인코딩을 지원하지 않아 음악 없이 제작했습니다 (iOS 26 이상 필요).');
+      else {
+        try {
+          prog(0.01, '배경음악 준비 중…');
+          const vol = (mu.volume ?? 80) / 100;
+          if (mu.mode === 'upload' || (mu.mode === 'library' && mu.trackId && mu.trackId.startsWith('u_'))) {
+            const mb = await opts.getMusicBlob(mu.trackId);
+            if (!mb) throw new Error('선택한 음악 파일을 찾을 수 없습니다');
+            audioBuf = await fitMusic(await decodeAudio(mb), total, vol);
+          } else {
+            const style = mu.mode === 'auto' ? MusicGen.RECOMMEND[t.id] : (mu.trackId || MusicGen.RECOMMEND[t.id]);
+            audioBuf = scaleBuf(await MusicGen.render(style, total), vol);
+          }
+        } catch (e) { audioBuf = null; notes.push('배경음악 처리 실패 → 음악 없이 계속: ' + (e.message || e)); }
+      }
+    }
+    if (cancelled()) throw new Error('취소됨');
+
+    const mux = new Mp4Mux({ width: W, height: H, frameUs: FUS }, audioBuf ? { sampleRate: 48000, channels: 2 } : null);
+    let vErr = null, annexb = false, sps = null, pps = null;
+    const venc = new VideoEncoder({
+      output: (chunk, meta) => {
+        if (meta && meta.decoderConfig && meta.decoderConfig.description) mux.setVideoConfig(toU8(meta.decoderConfig.description));
+        let d = new Uint8Array(chunk.byteLength); chunk.copyTo(d);
+        if (!mux.v.cfg && (annexb || isAnnexB(d))) {
+          annexb = true; const nals = splitNals(d);
+          for (const n of nals) { const ty = n[0] & 31; if (ty === 7 && !sps) sps = n.slice(); if (ty === 8 && !pps) pps = n.slice(); }
+          d = nalsToAvcc(nals);
+        }
+        mux.addVideo(d, chunk.timestamp, chunk.type === 'key');
+      },
+      error: e => { vErr = e; }
+    });
+    venc.configure({ codec: c.vcodec, width: W, height: H, bitrate: opts.bitrate || 10e6, framerate: FPS, avc: { format: 'avc' } });
+
+    const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const snap = document.createElement('canvas'); snap.width = W; snap.height = H;
+    const sctx = snap.getContext('2d', { alpha: false });
+    let hasSnap = false, fi = 0, capFail = false, capCount = 0;
+    const capOn = project.caption.on;
+    const place = (project.info && project.info.place || '').trim();
+
+    for (let si = 0; si < scenes.length; si++) {
+      const sc = scenes[si];
+      let src = null, v = null, vStart = 0;
+      try {
+        if (sc.m.kind === 'video') { v = await openVideo(sc.blob); vStart = Math.max(0, ((v.duration || sc.dur) - sc.dur) / 2); }
+        else src = await prepImage(sc.blob);
+      } catch (e) { notes.push(`장면 ${si + 1} 열기 실패, 건너뜀: ${sc.m.name}`); continue; }
+      const n = Math.round(sc.dur * FPS), dir = si % 2 ? 1 : -1;
+      const landscape = src ? src.c.width / src.c.height > W / H : false;
+      for (let k = 0; k < n; k++) {
+        if (vErr) throw vErr;
+        if (cancelled()) { try { venc.close(); } catch (e) {} if (v) closeVideo(v); throw new Error('취소됨'); }
+        const tt = k / FPS, p = n > 1 ? k / (n - 1) : 0;
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+        if (src) {
+          const z = 1 + t.kb * (si % 3 === 1 ? 1 - p : p);
+          drawCover(ctx, src.c, src.c.width, src.c.height, z, landscape ? dir * (p * 2 - 1) * 0.9 : dir * (p - 0.5) * 0.6, 0);
+        } else {
+          await seek(v, Math.min(vStart + tt, Math.max(0, (v.duration || 0) - 0.05)));
+          if (v.videoWidth) drawCover(ctx, v, v.videoWidth, v.videoHeight, 1 + 0.03 * p, 0, 0);
+        }
+        grade(ctx, t);
+        // transition from previous scene
+        if (hasSnap && tt < t.xf && t.trans !== 'cut') {
+          const q = ease(tt / t.xf);
+          if (t.trans === 'fade') { ctx.globalAlpha = 1 - q; ctx.drawImage(snap, 0, 0); }
+          else if (t.trans === 'zoom') { const s = 1 + 0.12 * q; ctx.globalAlpha = 1 - q; ctx.drawImage(snap, (W - W * s) / 2, (H - H * s) / 2, W * s, H * s); }
+          else if (t.trans === 'slide') { ctx.drawImage(snap, -W * q, 0); }
+          ctx.globalAlpha = 1;
+        }
+        if (k === n - 1) { sctx.drawImage(canvas, 0, 0); hasSnap = true; }
+        // text layers
+        if (capOn && !capFail) {
+          try {
+            const inA = Math.min(1, Math.max(0, (tt - 0.15) / 0.35)), outA = Math.min(1, Math.max(0, (sc.dur - tt - 0.05) / 0.3));
+            const a = Math.min(inA, outA);
+            if (sc.role === 'opening') drawTitle(ctx, sc.caption, t.name, cs, Math.min(Math.min(1, tt / 0.5), outA), t, false);
+            else if (sc.role === 'ending') drawTitle(ctx, sc.caption, '', cs, a, t, true);
+            else drawCaption(ctx, sc.caption, cs, a, t);
+            if (si === 1 && place) drawChip(ctx, place, a);
+            if (t.sceneNo && sc.role === 'scene') drawSceneNo(ctx, si, scenes.length - 1, a);
+            if (sc.caption && k === 0) capCount++;
+          } catch (e) { capFail = true; notes.push('자막 그리기 실패 → 자막 없이 계속: ' + e.message); }
+        }
+        const vf = new VideoFrame(canvas, { timestamp: Math.round(fi * FUS), duration: Math.round(FUS) });
+        venc.encode(vf, { keyFrame: fi % (FPS * 2) === 0 }); vf.close(); fi++;
+        while (venc.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 4));
+        if (fi % 6 === 0) {
+          prog(0.04 + 0.88 * fi / totalFrames, `장면 ${si + 1}/${scenes.length} 편집 중 · ${Math.round(fi / totalFrames * 100)}%`);
+          await new Promise(r => setTimeout(r, 0));
+        }
+      }
+      if (src) { src.c.width = 0; src.c.height = 0; }
+      if (v) closeVideo(v);
+    }
+    prog(0.93, '영상 마무리 중…');
+    await venc.flush(); venc.close();
+    if (vErr) throw vErr;
+    if (!fi) throw new Error('만들어진 프레임이 없습니다.');
+    if (annexb && sps && pps) mux.setVideoConfig(buildAvcC(sps, pps));
+
+    if (audioBuf) {
+      prog(0.95, '오디오 합치는 중…');
+      try { await encodeAudio(mux, audioBuf, cancelled); musicOk = true; }
+      catch (e) { if (cancelled()) throw e; mux.a = null; notes.push('오디오 인코딩 실패 → 음악 없이 완성: ' + (e.message || e)); }
+    }
+    prog(0.98, 'MP4 파일 만드는 중…');
+    const blob = new Blob(mux.finalize(), { type: 'video/mp4' });
+    const hasCaps = capOn && !capFail && capCount > 0;
+    let level, label;
+    if (hasCaps && musicOk) { level = 3; label = '기본 자막 + 음악'; }
+    else if (hasCaps) { level = 3; label = '기본 자막 (음악 없음)'; }
+    else if (musicOk) { level = 4; label = '무자막 + 음악'; }
+    else { level = 5; label = '무자막 + 무음'; }
+    if (capOn && !hasCaps && !capFail) notes.push('입력된 자막 문구가 없어 무자막으로 제작했습니다.');
+    return { blob, seconds: fi / FPS, frames: fi, level, label, notes, renderSec: (performance.now() - t0) / 1000, music: musicOk };
+  }
+
+  return { W, H, FPS, TEMPLATES, CAP_STYLES, tpl, buildScenes, computeDurations, probe, caps, render, decodeAudio, drawCaption, SANS, SERIF };
+})();
+
+// MY FOOD FILM STUDIO — UI layer
+{
+const VERSION = '1.0.0';
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const mb = n => n >= 1073741824 ? (n / 1073741824).toFixed(1) + 'GB' : (n / 1048576).toFixed(1) + 'MB';
+const fmtDate = ts => { const d = new Date(ts); return `${d.getMonth() + 1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; };
+const app = $('#app'), layer = $('#layer');
+
+// ---------- storage ----------
+const DB = (() => {
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej) => {
+    const r = indexedDB.open('myfoodfilm', 1);
+    r.onupgradeneeded = () => { const d = r.result; d.createObjectStore('projects', { keyPath: 'id' }); d.createObjectStore('blobs'); d.createObjectStore('music', { keyPath: 'id' }); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const tx = async (store, mode, fn) => {
+    const d = await open();
+    return new Promise((res, rej) => {
+      const t = d.transaction(store, mode), req = fn(t.objectStore(store));
+      t.oncomplete = () => res(req && req.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+    });
+  };
+  return {
+    put: (s, v, k) => tx(s, 'readwrite', st => k === undefined ? st.put(v) : st.put(v, k)),
+    get: (s, k) => tx(s, 'readonly', st => st.get(k)),
+    del: (s, k) => tx(s, 'readwrite', st => st.delete(k)),
+    all: s => tx(s, 'readonly', st => st.getAll()),
+    clear: s => tx(s, 'readwrite', st => st.clear())
+  };
+})();
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('mffs_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('mffs_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const settings = Object.assign({ saveMedia: true, quality: 'high' }, LS.get('settings', {}));
+const saveSettings = () => LS.set('settings', settings);
+
+const S = { view: 'home', project: null, blobs: new Map(), missing: new Set(), sel: null, cancel: false, rendering: false, hidden: 0, playing: null };
+
+// ---------- ui helpers ----------
+let toastT = null;
+function toast(msg, ms = 2600) {
+  let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hide'), ms);
+}
+function sheet(html, onClick) {
+  const m = document.createElement('div'); m.className = 'modal'; m.innerHTML = `<div class="sheet">${html}</div>`;
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); const b = e.target.closest('[data-k]'); if (b) { m.remove(); onClick && onClick(b.dataset.k); } });
+  document.body.appendChild(m); return m;
+}
+function confirmSheet(msg, okLabel, danger) {
+  return new Promise(res => sheet(`<p>${msg}</p><div class="grid2"><button class="sec" data-k="no">취소</button><button class="${danger ? 'danger' : ''}" data-k="yes">${okLabel}</button></div>`, k => res(k === 'yes')));
+}
+function info(title, body) { sheet(`<h2>${title}</h2><div style="margin-bottom:16px">${body}</div><button data-k="ok">확인</button>`); }
+
+// ---------- audio preview ----------
+let AC = null, curSrc = null;
+function ensureAC() { const C = window.AudioContext || window.webkitAudioContext; if (!AC) AC = new C(); AC.resume && AC.resume(); return AC; }
+function stopAudio() { try { curSrc && curSrc.stop(); } catch (e) {} curSrc = null; S.playing = null; document.querySelectorAll('[data-play].on').forEach(b => { b.classList.remove('on'); b.textContent = '▶'; }); }
+async function playPreview(key, getBuf, btn) {
+  const ac = ensureAC();
+  if (S.playing === key) { stopAudio(); return; }
+  stopAudio(); S.playing = key; if (btn) { btn.classList.add('on'); btn.textContent = '…'; }
+  try {
+    const ab = await getBuf();
+    if (S.playing !== key) return;
+    const s = ac.createBufferSource(); s.buffer = ab; s.connect(ac.destination); s.start(); curSrc = s;
+    if (btn) btn.textContent = '■';
+    s.onended = () => { if (curSrc === s) stopAudio(); };
+  } catch (e) { stopAudio(); toast('미리 듣기 실패: ' + (e.message || e)); }
+}
+const previewCache = new Map();
+const genPreview = id => previewCache.get(id) || (previewCache.set(id, MusicGen.render(id, 14)), previewCache.get(id));
+
+// ---------- project ----------
+function newProject(template) {
+  const t = Engine.tpl(template || 'cinematic');
+  const d = new Date();
+  return {
+    id: uid(), name: `미식 영상 ${d.getMonth() + 1}.${d.getDate()}`, created: Date.now(), updated: Date.now(),
+    media: [], template: t.id, info: { food: '', restaurant: '', place: '', drink: '', memo: '' },
+    voice: 'none', caption: { on: true, style: t.cap, custom: {} },
+    music: { mode: 'auto', trackId: null, volume: 80 }, length: 'auto', scenes: []
+  };
+}
+let saveT = null;
+function save(now) {
+  const p = S.project; if (!p) return;
+  p.updated = Date.now(); LS.set('last', p.id);
+  clearTimeout(saveT);
+  const go = () => DB.put('projects', JSON.parse(JSON.stringify(p))).catch(e => toast('프로젝트 저장 실패: ' + e.message));
+  if (now) return go(); saveT = setTimeout(go, 400);
+}
+async function openProject(id) {
+  const p = await DB.get('projects', id);
+  if (!p) { toast('프로젝트를 찾을 수 없습니다'); return; }
+  S.project = p; S.blobs = new Map(); S.missing = new Set(); S.sel = null;
+  for (const m of p.media) {
+    let b = null; try { b = await DB.get('blobs', m.id); } catch (e) {}
+    if (b) S.blobs.set(m.id, b); else S.missing.add(m.id);
+  }
+  LS.set('last', p.id); show('editor');
+  if (S.missing.size) toast(`원본 ${S.missing.size}개가 저장되어 있지 않아요. 표시된 파일은 다시 선택해 주세요.`, 4500);
+}
+async function deleteProject(id) {
+  const p = await DB.get('projects', id);
+  if (p) for (const m of p.media) await DB.del('blobs', m.id).catch(() => {});
+  await DB.del('projects', id);
+  if (LS.get('last') === id) LS.set('last', null);
+}
+const kindOf = f => /^video\//.test(f.type) || /\.(mov|mp4|m4v)$/i.test(f.name) ? 'video' : (/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name) ? 'image' : null);
+async function importFiles(list, replaceId) {
+  const p = S.project; let ok = 0, dup = 0, bad = 0, noStore = false;
+  const files = [...list];
+  if (!files.length) return;
+  toast(`${files.length}개 파일 불러오는 중…`, 60000);
+  for (const f of files) {
+    const kind = kindOf(f);
+    if (!kind) { bad++; continue; }
+    if (!replaceId && p.media.some(m => m.name === f.name && m.size === f.size)) { dup++; continue; }
+    try {
+      const meta = await Engine.probe(f, kind);
+      const m = { id: uid(), name: f.name, type: f.type, size: f.size, kind, ...meta };
+      if (replaceId) {
+        const i = p.media.findIndex(x => x.id === replaceId);
+        p.media.splice(i, 1, m); S.blobs.delete(replaceId); S.missing.delete(replaceId); DB.del('blobs', replaceId).catch(() => {});
+        S.sel = m.id;
+      } else p.media.push(m);
+      S.blobs.set(m.id, f);
+      if (settings.saveMedia) { try { await DB.put('blobs', f, m.id); } catch (e) { noStore = true; } }
+      ok++;
+    } catch (e) { bad++; }
+  }
+  Engine.buildScenes(p); save();
+  renderSec('media'); renderSec('board'); renderCta();
+  const msg = ok ? [`${ok}개 추가`] : []; if (dup) msg.push(`중복 ${dup}개 제외`); if (bad) msg.push(`열 수 없는 파일 ${bad}개 제외`);
+  toast((msg.join(' · ') || '추가된 파일 없음') + (noStore ? ' · 저장 공간이 부족해 원본은 이번 실행에만 보관됩니다' : ''), 4000);
+}
+
+// ---------- views ----------
+function show(view) { stopAudio(); S.view = view; window.scrollTo(0, 0); render(); }
+function render() {
+  const v = S.view;
+  if (v === 'home') return renderHome();
+  if (v === 'editor') return renderEditor();
+  if (v === 'music') return renderMusicLib();
+  if (v === 'templates') return renderTemplates();
+  if (v === 'voice') return renderVoice();
+  if (v === 'settings') return renderSettings();
+}
+const topBar = (title, back = 'home') => `<div class="top"><button class="icon" data-go="${back}" aria-label="뒤로">‹</button><b style="font-size:19px">${title}</b></div>`;
+
+async function renderHome() {
+  layer.innerHTML = '';
+  const isStandalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  app.innerHTML = `
+  <h1>MY FOOD FILM <em>STUDIO</em></h1>
+  <p class="sub">사진과 영상만 고르면 미식 숏폼이 완성됩니다.</p>
+  <div id="capWarn"></div>
+  ${!isStandalone && isIOS ? `<div class="warn" style="margin-bottom:14px">앱처럼 쓰려면 Safari 아래쪽 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>를 눌러 주세요.</div>` : ''}
+  <div class="hero">
+    <div style="font-size:14px;color:var(--gold2)">NEW FILM</div>
+    <div style="font-size:21px;font-weight:700;margin-top:4px">새 영상 만들기</div>
+    <div class="dim" style="font-size:14px">사진·동영상 업로드 → 스타일 선택 → 버튼 한 번</div>
+    <button data-act="new">＋ 새 영상 만들기</button>
+  </div>
+  <div class="grid2" style="margin-bottom:14px">
+    <button class="tile" data-go="templates">영상 템플릿<small>5가지 미식 스타일</small></button>
+    <button class="tile" data-go="music">음악 라이브러리<small>무료 음악 · 내 음악</small></button>
+    <button class="tile" data-go="voice">음성 설정<small>AI 음성 · 내 목소리</small></button>
+    <button class="tile" data-go="settings">설정<small>저장 공간 · 설치 안내</small></button>
+  </div>
+  <div class="card"><h2>최근 프로젝트</h2><div id="projList" class="dim" style="font-size:14px">불러오는 중…</div></div>`;
+  const c = await Engine.caps();
+  if (!c.vcodec) $('#capWarn').innerHTML = `<div class="warn" style="margin-bottom:14px">이 브라우저에서는 영상 만들기를 할 수 없어요. iPhone은 iOS 16.4 이상 Safari가 필요합니다.</div>`;
+  else if (!c.aac) $('#capWarn').innerHTML = `<div class="warn" style="margin-bottom:14px">이 기기에서는 배경음악을 MP4에 넣을 수 없어요 (iOS 26 이상 필요). 영상은 무음으로 만들어집니다.</div>`;
+  let list = [];
+  try { list = (await DB.all('projects')).sort((a, b) => b.updated - a.updated); } catch (e) { $('#projList').textContent = '저장소를 열 수 없습니다 (개인정보 보호 모드에서는 저장되지 않아요).'; return; }
+  if (S.view !== 'home') return;
+  $('#projList').innerHTML = list.length ? list.map(p => {
+    const th = p.media[0] && p.media[0].thumb;
+    return `<div class="proj">${th ? `<img src="${th}" alt="">` : '<div class="ph"></div>'}
+      <div class="meta"><b>${esc(p.name)}</b><small>${esc(Engine.tpl(p.template).name)} · 파일 ${p.media.length}개<br>${fmtDate(p.updated)}</small></div>
+      <div class="acts"><button data-open="${p.id}">열기</button><button class="sec" data-del="${p.id}">삭제</button></div></div>`;
+  }).join('') : '아직 프로젝트가 없어요. 새 영상을 만들어 보세요.';
+}
+
+function renderTemplates() {
+  app.innerHTML = topBar('영상 템플릿') + Engine.TEMPLATES.map(t => `
+    <div class="card" style="background:linear-gradient(150deg,${t.sw[0]},#151211 70%)">
+      <div style="font-weight:800;letter-spacing:.05em;color:${t.sw[1]}">${t.name}</div>
+      <div style="margin:4px 0 10px">${t.desc}</div>
+      <div class="dim" style="font-size:13px">자막: ${Engine.CAP_STYLES[t.cap].name} · 전환: ${{ fade: '디졸브', zoom: '줌', slide: '슬라이드', cut: '컷' }[t.trans]} · 음악: ${MusicGen.STYLES.find(s => s.id === MusicGen.RECOMMEND[t.id]).name}</div>
+      <button style="margin-top:12px" data-act="newWith" data-t="${t.id}">이 템플릿으로 만들기</button>
+    </div>`).join('');
+}
+
+function renderVoice() {
+  app.innerHTML = topBar('음성 설정') + `
+  <div class="card"><h2>현재: 무음 자막 영상 (무료)</h2>
+  <p class="dim" style="margin:0">지금 버전은 내레이션 없이 <b>자막 + 배경음악</b>으로 영상을 만듭니다. 외부 서버나 유료 API를 쓰지 않아 사진·영상이 기기 밖으로 나가지 않습니다.</p></div>
+  <div class="card"><h2>AI 여성 음성 · 내 목소리 복제</h2>
+  <p class="dim" style="margin:0 0 10px">이 두 기능은 유료 음성 API(예: TTS·음성 복제 서비스)와 API 키를 숨겨 줄 중계 서버가 필요해서, 사용자 승인 없이 켜지 않았습니다.</p>
+  <table><tr><th>기능</th><th>필요한 것</th><th>비용</th></tr>
+  <tr><td>AI 여성 음성</td><td>TTS API + 중계 서버</td><td>유료 (사용량 과금)</td></tr>
+  <tr><td>내 목소리 복제</td><td>음성 복제 서비스, 본인 동의, 약관 확인</td><td>유료 구독</td></tr>
+  <tr><td>AI 대본</td><td>Claude API + 중계 서버</td><td>유료 (사용량 과금)</td></tr></table>
+  <p class="note">추가를 원하시면 서비스를 고른 뒤 개발 단계에서 연결합니다. 음성 엔진은 교체 가능한 구조로 붙이도록 설계되어 있습니다.</p></div>`;
+}
+
+async function renderSettings() {
+  const c = await Engine.caps();
+  let est = null; try { est = await navigator.storage.estimate(); } catch (e) {}
+  const yes = (b, note = '') => `<span class="${b ? 'ok' : 'bad'}">${b ? '지원' : '미지원'}${note ? ' · ' + note : ''}</span>`;
+  app.innerHTML = topBar('설정') + `
+  <div class="card"><h2>이 기기 지원 현황</h2>
+    <div class="row"><span>MP4 영상 만들기 (H.264)</span>${yes(!!c.vcodec)}</div>
+    <div class="row"><span>배경음악 넣기 (AAC)</span>${yes(c.aac, c.aac ? '' : 'iOS 26 이상')}</div>
+    <div class="row"><span>사진 앱 저장 (공유)</span>${yes(c.share)}</div>
+    <div class="row"><span>제작 중 화면 켜짐 유지</span>${yes(c.wake)}</div>
+    <div class="row"><span>사용 중인 저장 공간</span><span class="dim">${est ? mb(est.usage || 0) + (est.quota ? ' / ' + mb(est.quota) : '') : '확인 불가'}</span></div>
+  </div>
+  <div class="card"><h2>저장</h2>
+    <div class="row"><span>원본 사진·영상도 기기에 저장<br><small class="dim">끄면 프로젝트를 다시 열 때 파일을 다시 골라야 해요</small></span><label class="sw"><input type="checkbox" id="setSave" ${settings.saveMedia ? 'checked' : ''}><i></i></label></div>
+    <div class="row"><span>화질</span><div class="chips"><button class="chip ${settings.quality === 'high' ? 'sel' : ''}" data-q="high">고화질</button><button class="chip ${settings.quality === 'std' ? 'sel' : ''}" data-q="std">표준(용량 작게)</button></div></div>
+    <p class="note">데이터는 이 기기의 Safari 저장소에만 보관됩니다. iOS는 오래 쓰지 않은 웹앱 데이터를 지울 수 있으니(홈 화면 앱은 예외), 완성 영상은 꼭 사진 앱에 저장하세요. 완성된 MP4는 앱 안에 따로 보관하지 않습니다.</p>
+    <button class="danger" style="margin-top:12px" data-act="wipe">모든 프로젝트와 데이터 삭제</button>
+  </div>
+  <div class="card"><h2>홈 화면에 설치하기</h2>
+    <ol style="margin:0;padding-left:20px"><li>Safari로 이 주소를 엽니다.</li><li>아래쪽 <b>공유</b> 버튼을 누릅니다.</li><li><b>홈 화면에 추가</b> → <b>추가</b>.</li><li>홈 화면의 Food Film 아이콘으로 실행하면 주소창 없이 앱처럼 열립니다.</li></ol>
+  </div>
+  <div class="card"><h2>무료 · 유료 구분</h2>
+    <table><tr><th>기능</th><th>현재</th></tr>
+    <tr><td>영상 편집·렌더링·MP4 저장</td><td class="ok">무료 (기기 안에서 처리)</td></tr>
+    <tr><td>템플릿 5종 · 자막 5종 · 모션 타이틀</td><td class="ok">무료</td></tr>
+    <tr><td>배경음악 9종 (앱이 직접 만든 음악)</td><td class="ok">무료 · 상업적 이용 가능</td></tr>
+    <tr><td>내 음악 파일 넣기</td><td class="ok">무료 (저작권은 사용자 확인)</td></tr>
+    <tr><td>호스팅 (GitHub Pages)</td><td class="ok">무료</td></tr>
+    <tr><td>AI 대본 · 사진 분석</td><td class="dim">유료 API · 꺼짐</td></tr>
+    <tr><td>AI 여성 음성 · 내 목소리 복제</td><td class="dim">유료 API · 꺼짐</td></tr></table>
+  </div>
+  <p class="dim" style="font-size:12px;text-align:center">MY FOOD FILM STUDIO v${VERSION}</p>`;
+  $('#setSave').onchange = e => { settings.saveMedia = e.target.checked; saveSettings(); };
+}
+
+async function renderMusicLib() {
+  const favs = LS.get('favs', []);
+  let user = []; try { user = await DB.all('music'); } catch (e) {}
+  const q = (S.mq || '').trim();
+  const styles = MusicGen.STYLES.filter(s => !q || (s.name + s.desc).includes(q)).sort((a, b) => favs.includes(b.id) - favs.includes(a.id));
+  app.innerHTML = topBar('음악 라이브러리') + `
+  <input type="text" id="mq" placeholder="분위기 검색 (예: 잔잔, 재즈, 경쾌)" value="${esc(q)}" style="margin-bottom:14px">
+  <div class="card"><h2>기본 음악 (무료)</h2>
+    ${styles.map(s => `<div class="trk"><button data-play="g_${s.id}" aria-label="미리 듣기">▶</button>
+      <div class="meta"><b>${s.name}</b><small>${s.desc} · ${s.bpm} BPM</small></div>
+      <button data-fav="${s.id}" aria-label="즐겨찾기" style="background:transparent;color:${favs.includes(s.id) ? 'var(--gold)' : 'var(--dim)'}">${favs.includes(s.id) ? '★' : '☆'}</button></div>`).join('') || '<p class="dim">검색 결과가 없어요.</p>'}
+    <p class="note">기본 음악은 앱이 코드로 직접 연주해 만드는 오리지널 음악입니다. 외부 음원을 쓰지 않아 저작권 문제가 없고, 상업적 이용도 가능합니다. 영상 길이에 맞춰 매번 새로 만들어집니다.</p>
+  </div>
+  <div class="card"><h2>내 음악</h2>
+    ${user.map(u => `<div class="trk"><button data-play="${u.id}">▶</button><div class="meta"><b>${esc(u.name)}</b><small>${mb(u.size)}</small></div><button data-delmusic="${u.id}" aria-label="삭제" style="background:transparent;color:var(--dim)">✕</button></div>`).join('') || '<p class="dim" style="margin:0 0 8px">아직 없어요.</p>'}
+    <label class="btn sec" style="margin-top:10px">＋ 음악 파일 추가 (MP3·M4A·WAV·AAC)<input type="file" id="upMusic" accept="audio/*,.mp3,.m4a,.wav,.aac" class="hide"></label>
+    <p class="note">직접 올린 음악은 사용 권한(저작권)을 직접 확인해 주세요. SNS에 올릴 영상이면 상업적 이용이 허용된 음원만 사용하세요.</p>
+  </div>`;
+  const mq = $('#mq'); mq.oninput = () => { S.mq = mq.value; clearTimeout(S.mqT); S.mqT = setTimeout(() => { renderMusicLib().then(() => { const m = $('#mq'); m.focus(); m.setSelectionRange(m.value.length, m.value.length); }); }, 350); };
+  $('#upMusic').onchange = async e => { const f = e.target.files[0]; if (f) { await addUserMusic(f); renderMusicLib(); } };
+}
+async function addUserMusic(f) {
+  try { await Engine.decodeAudio(f); } catch (e) { toast('이 음악 파일은 열 수 없어요.'); return null; }
+  const rec = { id: 'u_' + uid(), name: f.name, size: f.size, type: f.type, blob: f, added: Date.now() };
+  try { await DB.put('music', rec); toast('음악을 추가했어요'); return rec; } catch (e) { toast('저장 공간이 부족해 음악을 저장하지 못했어요'); return null; }
+}
+
+// ---------- editor ----------
+function renderEditor() {
+  const p = S.project;
+  app.innerHTML = `
+  <div class="top"><button class="icon" data-go="home" aria-label="홈">‹</button><input id="pname" value="${esc(p.name)}" aria-label="프로젝트 이름"></div>
+  <section class="card" id="sec-media"></section>
+  <section class="card" id="sec-tpl"></section>
+  <section class="card" id="sec-info"></section>
+  <section class="card" id="sec-voice"></section>
+  <section class="card" id="sec-cap"></section>
+  <section class="card" id="sec-music"></section>
+  <section class="card" id="sec-len"></section>
+  <section class="card" id="sec-board"></section>`;
+  ['media', 'tpl', 'info', 'voice', 'cap', 'music', 'len', 'board'].forEach(renderSec);
+  $('#pname').oninput = e => { p.name = e.target.value || '이름 없는 영상'; save(); };
+  renderCta();
+}
+function renderCta() {
+  if (S.view !== 'editor') { layer.innerHTML = ''; return; }
+  const p = S.project, total = (p.scenes || []).reduce((a, s) => a + s.dur, 0);
+  layer.innerHTML = `<div class="cta"><div><button data-act="make" ${p.media.length ? '' : 'disabled'}>영상 만들기${total ? ` · 약 ${Math.round(total)}초` : ''}</button></div></div>`;
+}
+function chips(name, items, cur, attr = 'data-v') {
+  return `<div class="chips">${items.map(([v, l, dis]) => `<button class="chip ${String(cur) === String(v) ? 'sel' : ''}" data-c="${name}" ${attr}="${v}" ${dis ? 'disabled' : ''}>${l}</button>`).join('')}</div>`;
+}
+function renderSec(id) {
+  const el = $('#sec-' + id); if (!el) return;
+  const p = S.project, t = Engine.tpl(p.template);
+  if (id === 'media') {
+    const nI = p.media.filter(m => m.kind === 'image').length, nV = p.media.length - nI;
+    const size = p.media.reduce((a, m) => a + m.size, 0);
+    el.innerHTML = `<h2><span class="n">1</span>사진·동영상</h2>
+      <div class="media">${p.media.map((m, i) => `<div class="mi ${S.sel === m.id ? 'sel' : ''}" data-mi="${m.id}">
+        ${m.thumb ? `<img src="${m.thumb}" alt="">` : ''}<span class="no">${i + 1}</span>${m.kind === 'video' ? `<span class="vd">▶ ${Math.round(m.duration || 0)}초</span>` : ''}
+        ${S.missing.has(m.id) ? '<span class="miss">다시 선택<br>필요</span>' : ''}</div>`).join('')}
+        <label class="add" aria-label="파일 추가">＋<input type="file" id="addMedia" accept="image/*,video/*" multiple></label></div>
+      ${S.sel ? `<div class="mbar"><button class="sec" data-act="mvL">◀ 앞으로</button><button class="sec" data-act="mvR">뒤로 ▶</button><label class="btn sec" style="min-height:46px;font-size:15px;border-radius:12px">교체<input type="file" id="repMedia" accept="image/*,video/*" class="hide"></label><button class="danger" data-act="rm">삭제</button></div>` : ''}
+      <p class="note">${p.media.length ? `사진 ${nI}장 · 영상 ${nV}개 · ${mb(size)} · 사진을 누르면 순서 변경·교체·삭제` : '사진 앱에서 여러 장을 한 번에 고를 수 있어요. 권장: 사진 15장 + 영상 5개 이내'}</p>`;
+    $('#addMedia').onchange = e => { importFiles(e.target.files); e.target.value = ''; };
+    const rep = $('#repMedia'); if (rep) rep.onchange = e => { importFiles(e.target.files, S.sel); e.target.value = ''; };
+  }
+  if (id === 'tpl') {
+    el.innerHTML = `<h2><span class="n">2</span>영상 스타일</h2><div class="tpls">${Engine.TEMPLATES.map(x => `
+      <button class="tp ${x.id === p.template ? 'sel' : ''}" data-tpl="${x.id}" style="background:linear-gradient(160deg,${x.sw[1]}55,${x.sw[0]} 65%)">${x.name}<small>${x.desc}</small></button>`).join('')}</div>`;
+  }
+  if (id === 'info') {
+    const f = (k, label, ph) => `<label class="f" for="i_${k}">${label}</label><input type="text" id="i_${k}" data-info="${k}" value="${esc(p.info[k])}" placeholder="${ph}">`;
+    el.innerHTML = `<h2><span class="n">3</span>영상 정보 <small class="dim" style="font-weight:400;font-size:13px">(선택)</small></h2>
+      <p class="note" style="margin-top:-6px">적어 주신 내용만 자막에 씁니다. 식당명·가격·맛을 지어내지 않아요.</p>
+      ${f('food', '음식 이름', '예: 트러플 리조또')}${f('restaurant', '식당 이름', '예: 라 메종')}${f('place', '장소', '예: 성수동')}${f('drink', '와인·음료', '예: 샤블리 2021')}
+      <label class="f" for="i_memo">한 줄 메모 (문장마다 장면 자막으로 나눠 들어가요)</label><textarea id="i_memo" data-info="memo" placeholder="예: 버터 향이 진했다. 다음엔 디저트도 먹어보고 싶다.">${esc(p.info.memo)}</textarea>`;
+  }
+  if (id === 'voice') {
+    el.innerHTML = `<h2><span class="n">4</span>음성</h2>${chips('voice', [['none', '무음 자막 영상'], ['ai', 'AI 여성 음성 (유료)', true], ['mine', '내 목소리 (유료)', true]], 'none')}
+      <p class="note">AI 음성과 내 목소리는 유료 API가 필요해 꺼져 있어요. <a href="#" data-go="voice" style="color:var(--gold2)">자세히</a></p>`;
+  }
+  if (id === 'cap') {
+    const cs = { ...Engine.CAP_STYLES[p.caption.style], ...p.caption.custom };
+    el.innerHTML = `<h2><span class="n">5</span>자막</h2>
+      <div class="row"><span>자막 넣기</span><label class="sw"><input type="checkbox" id="capOn" ${p.caption.on ? 'checked' : ''}><i></i></label></div>
+      <div class="${p.caption.on ? '' : 'hide'}">
+      <div style="display:flex;gap:12px;align-items:flex-start;margin-top:8px">
+        <canvas id="capPrev" width="1080" height="1920" style="width:96px;border-radius:10px;flex:none;background:#000"></canvas>
+        <div style="flex:1">${chips('capStyle', Object.entries(Engine.CAP_STYLES).map(([k, v]) => [k, v.name]), p.caption.style)}</div>
+      </div>
+      <label class="f">글꼴</label>${chips('font', [['sans', '고딕'], ['serif', '명조']], cs.font)}
+      <label class="f">크기</label>${chips('size', [['S', '작게'], ['M', '보통'], ['L', '크게']], cs.size)}
+      <label class="f">색상</label>${chips('color', [['#ffffff', '흰색'], ['#f0c987', '골드'], ['#ffd84a', '노랑'], ['#151515', '검정']], cs.color)}
+      <label class="f">배경</label>${chips('bg', [['none', '없음'], ['box', '박스'], ['bar', '띠'], ['highlight', '형광펜']], cs.bg)}
+      <label class="f">위치</label>${chips('pos', [['top', '위'], ['middle', '가운데'], ['bottom', '아래']], cs.pos)}
+      </div>`;
+    $('#capOn').onchange = e => { p.caption.on = e.target.checked; save(); renderSec('cap'); };
+    drawCapPreview();
+  }
+  if (id === 'music') {
+    const rec = MusicGen.STYLES.find(s => s.id === MusicGen.RECOMMEND[t.id]);
+    el.innerHTML = `<h2><span class="n">6</span>배경음악</h2>
+      ${chips('mmode', [['auto', `자동 추천`], ['library', '라이브러리'], ['upload', '내 음악 파일'], ['none', '음악 없음']], p.music.mode)}
+      <div id="mbody" style="margin-top:10px"></div>`;
+    fillMusicBody();
+  }
+  if (id === 'len') {
+    el.innerHTML = `<h2><span class="n">7</span>영상 길이</h2>${chips('len', [['auto', '자동'], ['15', '15초'], ['30', '30초'], ['45', '45초'], ['60', '60초']], p.length)}
+      <p class="note">자동: 사진 2.5초, 영상 최대 4초씩. 길이를 고르면 장면 시간을 맞춰 조절합니다.</p>`;
+  }
+  if (id === 'board') {
+    const mById = new Map(p.media.map(m => [m.id, m]));
+    const total = (p.scenes || []).reduce((a, s) => a + s.dur, 0);
+    el.innerHTML = `<h2><span class="n">8</span>스토리보드 <small class="dim" style="font-weight:400;font-size:13px">${p.scenes.length ? `${p.scenes.length}장면 · ${total.toFixed(1)}초` : ''}</small></h2>
+      ${p.scenes.length ? p.scenes.map((s, i) => { const m = mById.get(s.mediaId) || {}; return `<div class="sc">
+        ${m.thumb ? `<img src="${m.thumb}" alt="">` : '<div class="ph" style="width:48px;height:85px"></div>'}
+        <div class="body"><div class="hd"><span>${i + 1}. ${{ opening: '오프닝 타이틀', ending: '엔딩', scene: m.kind === 'video' ? '영상 장면' : '사진 장면' }[s.role]}</span>${s.captionEdited ? '<span>직접 수정</span>' : ''}</div>
+        <textarea data-cap="${i}" placeholder="자막 없음" rows="1">${esc(s.caption)}</textarea>
+        <div class="dur"><button data-dur="${i}" data-d="-0.5" aria-label="짧게">−</button><span style="min-width:44px;text-align:center">${s.dur.toFixed(1)}초</span><button data-dur="${i}" data-d="0.5" aria-label="길게">＋</button></div></div></div>`; }).join('')
+        + `<button class="ghost" data-act="rebuild">자막·시간 자동 구성 다시 하기</button>` : '<p class="dim" style="margin:0;font-size:14px">사진을 추가하면 장면 구성이 자동으로 만들어져요.</p>'}`;
+  }
+}
+function fillMusicBody() {
+  const p = S.project, t = Engine.tpl(p.template), mbody = $('#mbody'); if (!mbody) return;
+  const rec = MusicGen.STYLES.find(s => s.id === MusicGen.RECOMMEND[t.id]);
+  const vol = `<label class="f">음악 볼륨 <span id="volv">${p.music.volume}%</span></label><input type="range" id="vol" min="10" max="100" step="5" value="${p.music.volume}">`;
+  if (p.music.mode === 'auto') {
+    mbody.innerHTML = `<div class="trk"><button data-play="g_${rec.id}">▶</button><div class="meta"><b>${rec.name}</b><small>${t.name}에 어울리는 음악 · 영상 길이에 맞춰 생성, 페이드 인·아웃</small></div></div>${vol}`;
+  } else if (p.music.mode === 'library') {
+    DB.all('music').catch(() => []).then(user => {
+      if (S.project !== p || p.music.mode !== 'library') return;
+      const cur = p.music.trackId || rec.id;
+      mbody.innerHTML = `${MusicGen.STYLES.map(s => `<div class="trk"><button data-play="g_${s.id}">▶</button><div class="meta"><b>${s.name}</b><small>${s.desc}</small></div><button class="${cur === s.id ? 'on' : ''}" data-track="${s.id}" aria-label="선택">${cur === s.id ? '✓' : ''}</button></div>`).join('')}
+        ${user.map(u => `<div class="trk"><button data-play="${u.id}">▶</button><div class="meta"><b>${esc(u.name)}</b><small>내 음악</small></div><button class="${cur === u.id ? 'on' : ''}" data-track="${u.id}">${cur === u.id ? '✓' : ''}</button></div>`).join('')}${vol}`;
+      bindVol();
+    });
+    mbody.innerHTML = '<p class="dim">불러오는 중…</p>'; return;
+  } else if (p.music.mode === 'upload') {
+    DB.all('music').catch(() => []).then(user => {
+      if (S.project !== p || p.music.mode !== 'upload') return;
+      const cur = user.find(u => u.id === p.music.trackId);
+      mbody.innerHTML = `${cur ? `<div class="trk"><button data-play="${cur.id}">▶</button><div class="meta"><b>${esc(cur.name)}</b><small>영상 길이에 맞춰 자르거나 반복, 페이드 인·아웃</small></div></div>` : '<p class="dim" style="margin:0">아직 고른 음악이 없어요.</p>'}
+        <label class="btn sec" style="margin-top:10px">${cur ? '다른 음악 고르기' : '＋ 음악 파일 고르기'}<input type="file" id="upM" accept="audio/*,.mp3,.m4a,.wav,.aac" class="hide"></label>
+        <p class="note">파일 앱에 있는 MP3·M4A·WAV·AAC를 쓸 수 있어요. 저작권은 직접 확인해 주세요.</p>${vol}`;
+      $('#upM').onchange = async e => { const f = e.target.files[0]; if (!f) return; const r = await addUserMusic(f); if (r) { p.music.trackId = r.id; save(); fillMusicBody(); } };
+      bindVol();
+    });
+    mbody.innerHTML = '<p class="dim">불러오는 중…</p>'; return;
+  } else {
+    mbody.innerHTML = '<p class="dim" style="margin:0;font-size:14px">음악 없이 만듭니다.</p>';
+  }
+  bindVol();
+}
+function bindVol() {
+  const v = $('#vol'); if (!v) return;
+  v.oninput = () => { S.project.music.volume = +v.value; $('#volv').textContent = v.value + '%'; save(); };
+}
+function drawCapPreview() {
+  const c = $('#capPrev'); if (!c) return;
+  const p = S.project, t = Engine.tpl(p.template), ctx = c.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, 1080, 1920); g.addColorStop(0, t.sw[1]); g.addColorStop(1, t.sw[0]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1920);
+  if (t.letterbox) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1080, 140); ctx.fillRect(0, 1780, 1080, 140); }
+  const cs = { ...Engine.CAP_STYLES[p.caption.style], ...p.caption.custom };
+  const sample = (p.scenes.find(s => s.role === 'scene' && s.caption) || {}).caption || '맛있는 순간을 기록해요';
+  Engine.drawCaption(ctx, sample, cs, 1, t);
+}
+function moveSel(d) {
+  const p = S.project, i = p.media.findIndex(m => m.id === S.sel), j = i + d;
+  if (i < 0 || j < 0 || j >= p.media.length) return;
+  [p.media[i], p.media[j]] = [p.media[j], p.media[i]];
+  Engine.buildScenes(p); save(); renderSec('media'); renderSec('board');
+}
+
+// ---------- make video ----------
+async function make() {
+  const p = S.project;
+  if (!p.media.length) return toast('사진이나 동영상을 먼저 추가해 주세요');
+  if (S.missing.size) {
+    const go = await confirmSheet(`원본이 없는 파일 ${S.missing.size}개는 빼고 만들까요? (교체 버튼으로 다시 고를 수 있어요)`, '빼고 만들기');
+    if (!go) return;
+  }
+  const c = await Engine.caps();
+  if (!c.vcodec) return info('영상을 만들 수 없어요', '이 브라우저는 MP4 인코딩(WebCodecs)을 지원하지 않습니다. iPhone은 iOS 16.4 이상, Safari에서 열어 주세요.');
+  stopAudio();
+  Engine.buildScenes(p); await save(true);
+  S.cancel = false; S.rendering = true; S.hidden = 0;
+  layer.innerHTML = `<div class="ov"><div class="box">
+    <div class="dim" style="font-size:14px">${esc(Engine.tpl(p.template).name)}</div>
+    <div class="big" id="pct">0%</div><div class="bar"><i id="pbar"></i></div>
+    <div id="pmsg" class="dim">준비 중…</div>
+    <div class="warn" style="margin:22px 0">만드는 동안 화면을 켜 두고 앱을 나가지 마세요. iPhone은 화면이 꺼지면 작업을 멈춥니다.</div>
+    <button class="sec" data-act="cancel">취소</button></div></div>`;
+  let lock = null;
+  try { if (c.wake) lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  try {
+    const r = await Engine.render(p, {
+      getBlob: id => S.missing.has(id) ? null : S.blobs.get(id),
+      getMusicBlob: id => DB.get('music', id).then(x => x && x.blob).catch(() => null),
+      bitrate: settings.quality === 'std' ? 6e6 : 10e6,
+      cancelled: () => S.cancel,
+      onProgress: (f, msg) => { const pc = Math.round(f * 100); const a = $('#pct'), b = $('#pbar'), m = $('#pmsg'); if (a) a.textContent = pc + '%'; if (b) b.style.width = pc + '%'; if (m) m.textContent = msg; }
+    });
+    if (S.hidden) r.notes.push(`제작 중 화면 이탈 ${S.hidden}회가 있었지만 완성되었습니다.`);
+    showResult(r);
+  } catch (e) {
+    layer.innerHTML = ''; renderCta();
+    if (S.cancel) toast('취소했어요');
+    else info('영상 만들기 실패', `<p>${esc(e.message || e)}</p><p class="dim" style="font-size:14px">${S.hidden ? '제작 중 화면이 꺼졌거나 다른 앱으로 이동해 중단되었을 수 있어요. ' : ''}설정은 저장되어 있으니 다시 시도해 주세요. 계속 실패하면 파일 수를 줄이거나 설정에서 화질을 '표준'으로 바꿔 보세요.</p>`);
+  } finally {
+    S.rendering = false;
+    try { lock && lock.release(); } catch (e) {}
+  }
+}
+function showResult(r) {
+  const p = S.project;
+  const safe = s => (s || 'myfoodfilm').replace(/[^\p{L}\p{N} ._-]/gu, '').trim().slice(0, 60) || 'myfoodfilm';
+  const url = URL.createObjectURL(r.blob);
+  S.result = { r, url };
+  layer.innerHTML = `<div class="ov" style="justify-content:flex-start;overflow-y:auto"><div class="box">
+    <h2 style="font-size:20px;margin-bottom:10px">완성!</h2>
+    <video id="outv" src="${url}" controls playsinline></video>
+    <p class="dim" style="font-size:14px;margin:10px 0 4px">${r.seconds.toFixed(1)}초 · ${mb(r.blob.size)} · 1080×1920 · 30fps · 제작 ${Math.round(r.renderSec)}초</p>
+    <p style="font-size:14px;margin:0 0 6px">구성: <b>LEVEL ${r.level}</b> · ${r.label}</p>
+    ${r.notes.length ? `<div class="warn" style="margin:8px 0">${r.notes.map(esc).join('<br>')}</div>` : ''}
+    <label class="f" for="fname">파일 이름</label><input type="text" id="fname" value="${esc(safe(p.name))}">
+    <button style="margin-top:12px" data-act="share" id="shareBtn">사진 앱에 저장</button>
+    <a class="btn sec" style="margin-top:8px" id="dlBtn" href="${url}" download="${esc(safe(p.name))}.mp4">파일 앱에 저장</a>
+    <p class="note">'사진 앱에 저장' → 공유 화면에서 <b>비디오 저장</b>을 누르세요. 안 되면 '파일 앱에 저장' 후 파일 앱에서 영상을 열어 공유 → 비디오 저장.</p>
+    <div class="grid2" style="margin-top:12px"><button class="sec" data-act="back">편집으로</button><button class="sec" data-act="home">홈으로</button></div>
+  </div></div>`;
+  $('#fname').oninput = e => { $('#dlBtn').download = safe(e.target.value) + '.mp4'; };
+  Engine.caps().then(c => { if (!c.share) $('#shareBtn').classList.add('hide'); });
+}
+async function shareResult() {
+  const { r } = S.result, name = ($('#fname').value || 'myfoodfilm').replace(/[^\p{L}\p{N} ._-]/gu, '').trim() || 'myfoodfilm';
+  const file = new File([r.blob], name + '.mp4', { type: 'video/mp4' });
+  try { await navigator.share({ files: [file] }); }
+  catch (e) { if (e.name !== 'AbortError') toast('공유 화면을 열 수 없어요. "파일 앱에 저장"을 이용해 주세요.', 4000); }
+}
+function closeResult() { if (S.result) { const v = $('#outv'); if (v) v.removeAttribute('src'); URL.revokeObjectURL(S.result.url); S.result = null; } layer.innerHTML = ''; }
+
+// ---------- events ----------
+document.addEventListener('visibilitychange', () => { if (S.rendering && document.hidden) S.hidden++; });
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-go],[data-act],[data-open],[data-del],[data-mi],[data-tpl],[data-c],[data-play],[data-fav],[data-delmusic],[data-track],[data-dur],[data-q]');
+  if (!el) return;
+  const d = el.dataset, p = S.project;
+  if (d.go) { e.preventDefault(); if (S.view === 'editor') save(true); return show(d.go); }
+  if (d.open) return openProject(d.open);
+  if (d.del) { if (await confirmSheet('이 프로젝트와 저장된 원본을 삭제할까요? 사진 앱의 원본은 지워지지 않아요.', '삭제', true)) { await deleteProject(d.del); renderHome(); } return; }
+  if (d.q) { settings.quality = d.q; saveSettings(); return renderSettings(); }
+  if (d.fav) { const f = LS.get('favs', []); const i = f.indexOf(d.fav); i < 0 ? f.push(d.fav) : f.splice(i, 1); LS.set('favs', f); return renderMusicLib(); }
+  if (d.delmusic) { if (await confirmSheet('이 음악을 삭제할까요?', '삭제', true)) { await DB.del('music', d.delmusic); renderMusicLib(); } return; }
+  if (d.play) {
+    const key = d.play;
+    return playPreview(key, async () => key.startsWith('g_') ? genPreview(key.slice(2)) : Engine.decodeAudio((await DB.get('music', key)).blob), el);
+  }
+  if (d.track) { p.music.trackId = d.track; save(); return fillMusicBody(); }
+  if (d.mi) { S.sel = S.sel === d.mi ? null : d.mi; return renderSec('media'); }
+  if (d.tpl) {
+    const t = Engine.tpl(d.tpl); p.template = t.id; p.caption.style = t.cap; p.caption.custom = {};
+    Engine.buildScenes(p); save(); renderSec('tpl'); renderSec('cap'); renderSec('music'); renderSec('board');
+    return toast(`${t.name} · 자막과 음악을 스타일에 맞게 바꿨어요`);
+  }
+  if (d.dur) {
+    const s = p.scenes[+d.dur]; const m = p.media.find(x => x.id === s.mediaId);
+    const max = m && m.kind === 'video' ? Math.max(1, (m.duration || 4) - 0.1) : 10;
+    s.dur = Math.round(Math.max(1, Math.min(max, s.dur + +d.d)) * 10) / 10; s.durEdited = true;
+    save(); renderSec('board'); return renderCta();
+  }
+  if (d.c) {
+    const v = d.v;
+    if (d.c === 'capStyle') { p.caption.style = v; p.caption.custom = {}; }
+    else if (['font', 'size', 'color', 'bg', 'pos'].includes(d.c)) p.caption.custom[d.c] = v;
+    else if (d.c === 'mmode') { p.music.mode = v; if (v === 'library' && !p.music.trackId) p.music.trackId = MusicGen.RECOMMEND[p.template]; save(); return renderSec('music'); }
+    else if (d.c === 'len') { p.length = v; p.scenes.forEach(s => s.durEdited = false); Engine.buildScenes(p); save(); renderSec('len'); renderSec('board'); return renderCta(); }
+    else return;
+    save(); return renderSec('cap');
+  }
+  switch (d.act) {
+    case 'new': S.project = newProject(); S.blobs = new Map(); S.missing = new Set(); S.sel = null; save(true); return show('editor');
+    case 'newWith': S.project = newProject(d.t); S.blobs = new Map(); S.missing = new Set(); S.sel = null; save(true); return show('editor');
+    case 'mvL': return moveSel(-1);
+    case 'mvR': return moveSel(1);
+    case 'rm': {
+      const id = S.sel; p.media = p.media.filter(m => m.id !== id); S.blobs.delete(id); S.missing.delete(id); S.sel = null;
+      DB.del('blobs', id).catch(() => {}); Engine.buildScenes(p); save(); renderSec('media'); renderSec('board'); return renderCta();
+    }
+    case 'rebuild': p.scenes.forEach(s => { s.captionEdited = false; s.durEdited = false; }); Engine.buildScenes(p); save(); renderSec('board'); renderCta(); return drawCapPreview();
+    case 'make': return make();
+    case 'cancel': S.cancel = true; el.disabled = true; el.textContent = '취소하는 중…'; return;
+    case 'share': return shareResult();
+    case 'back': closeResult(); return renderCta();
+    case 'home': closeResult(); return show('home');
+    case 'wipe':
+      if (await confirmSheet('모든 프로젝트, 저장된 원본, 내 음악을 이 기기에서 삭제할까요?', '모두 삭제', true)) {
+        await Promise.all(['projects', 'blobs', 'music'].map(s => DB.clear(s).catch(() => {}))); LS.set('last', null); toast('삭제했어요'); renderSettings();
+      }
+      return;
+  }
+});
+document.addEventListener('input', e => {
+  const el = e.target, p = S.project; if (!p) return;
+  if (el.dataset.info) {
+    p.info[el.dataset.info] = el.value; save();
+    clearTimeout(S.infoT); S.infoT = setTimeout(() => { Engine.buildScenes(p); renderSec('board'); drawCapPreview(); }, 500);
+  }
+  if (el.dataset.cap !== undefined) {
+    const s = p.scenes[+el.dataset.cap]; s.caption = el.value; s.captionEdited = true; save();
+  }
+});
+
+// ---------- boot ----------
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+window.MFFS = { S, DB, Engine, show, openProject, importFiles, make, settings };
+render();
+}
+
+</script>
+</body>
+</html>
